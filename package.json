@@ -1,0 +1,16 @@
+{
+  "name": "html-proof",
+  "version": "0.1.0",
+  "description": "Simple HTML proofreading helper using write-good",
+  "main": "proof.js",
+  "scripts": {
+    "proof": "node proof.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "write-good": "^1.0.0",
+    "mammoth": "^1.4.17"
+  }
+}

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Gate controller — Coffee and Chips</title>
+    <style>
+      body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin: 0; padding: 24px; background: #e8e6e3; color: #111; }
+      .container { max-width: 900px; margin: 0 auto; }
+      a { color: #0b5fff; text-decoration: none; }
+      header { display:flex; align-items: center; justify-content: space-between; gap: 12px; }
+      h1 { margin: 0 0 8px 0; font-size: 1.5rem; }
+      .back { font-size: 0.95rem; color: #666; }
+      .designs { display: flex; flex-direction: column; gap: 24px; margin-top: 16px; }
+      .designs-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+      .design-card { background: transparent; border: none; padding: 0; border-radius: 8px; overflow: hidden; min-width: 0; display: flex; flex-direction: column; }
+      .design-card h3, .design-card h4 { flex-shrink: 0; }
+      .design-card > a, .design-card > div:has(img) { flex: 1; display: flex; align-items: center; justify-content: center; }
+      .design-card img { max-height: 100%; object-fit: contain; }
+      /* Align headings across paired cards (Top/Bottom | Altium/Solidworks) */
+      .designs-row .design-card > h3 {
+        margin: 0 0 12px;
+        text-align: center;
+        min-height: 1.6em; /* normalize title height so inner labels line up */
+        display: flex; align-items: center; justify-content: center;
+      }
+      .designs-row .design-card h4 {
+        margin: 0 0 8px;
+        text-align: center;
+        min-height: 1.2em; /* ensure labels sit on same baseline across both cards */
+        display: flex; align-items: flex-end; justify-content: center;
+      }
+      /* Improve diagram visibility: make white background blend and dark lines pop */
+      .diagram {
+        display: block;
+        width: 320px;
+        max-width: 100%;
+        height: auto;
+        mix-blend-mode: multiply; /* fade white into page bg */
+        /* Subtle global "stroke" via double drop-shadow then contrast bump */
+        filter: drop-shadow(0 0 0.25px rgba(0,0,0,0.55))
+                drop-shadow(0 0 0.25px rgba(0,0,0,0.45))
+                contrast(1.25) brightness(1.03);
+      }
+      @media (max-width: 900px) {
+        .designs-row { grid-template-columns: repeat(2, 1fr); }
+      }
+      .design-card img { display:block; width:100%; height:auto; max-width:100%; border-radius: 4px; object-fit: contain; }
+      /* Remove edge fade from top diagrams */
+      .designs .design-card img {
+        -webkit-mask-image: none;
+                mask-image: none;
+      }
+      /* Fade all photos from all edges with radial gradient mask - more aggressive fade */
+      .designs-row .design-card img {
+        -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 90%);
+                mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 90%);
+      }
+      .meta { color:#555; font-size:0.9rem; margin-top:8px; }
+      .responsive-embed { position: relative; width: 100%; padding-top: 56.25%; margin-top: 12px; }
+      .responsive-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 1px solid #eee; border-radius: 8px; }
+      @media (max-width: 480px) {
+        .container { padding: 16px; }
+        .responsive-embed { padding-top: 75%; }
+      }
+      /* Vertical tiles for browsing folders */
+      .browse-tiles { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
+      .browse-tiles a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 8px; background: rgba(255,255,255,0.35); color: inherit; border: 1px solid rgba(0,0,0,0.06); text-decoration: none; }
+      .browse-tiles a:hover { background: rgba(255,255,255,0.5); border-color: rgba(0,0,0,0.12); }
+      .browse-tiles .label { display: flex; align-items: center; gap: 10px; }
+      .browse-tiles .label .icon { width: 18px; height: 18px; opacity: 0.85; }
+    </style>
+  </head>
+  <body>
+    <div id="site-header"></div>
+    <div class="container">
+      <header>
+        <div>
+          <h1>Smart Gate and Garage Door Controller</h1>
+          <div class="meta">Prototype for a dual band gate and garage door controller.</div>
+        </div>
+        <nav>
+          <a class="back" href="../../index.html">← Back to home</a>
+        </nav>
+      </header>
+
+      <section class="overview">
+        <p> The idea behind this project is to make a retrofit system for equipping 
+        existing installations as motorized gates or garage ports with a long range, 
+        secure (encrypted) remote, simple to use, that just opens and closes, no hassles.</p>
+        <p>
+        Much of this is based on my own garage port, which has an electric motor that either 
+        closes or opens, any time a toggle signal is received, either from its built-in RF receiver,
+         or from an auxiliary input, likely designed for wired options, i.e. push buttons with
+          momentary action. There I saw the opportunity of toggling the mechanism with a relay or a transistor. </p>
+          <p>I believe that many motors/actuators have such auxiliary inputs, as the eventuality of a push button 
+            on the inside of the gate or garage seems rather common.</p>
+        <p>After exploring the available retrofit options, I decided to make my own, so I was sure 
+          I would make it compatible with my motor controller, I would add it to my Zigbee network 
+          as I meant I should, and I would have some fun building it.
+        </p>
+        <p>More over, the board  provides a range of I2C sensors to play with, just in case ... including:</p>
+        <ul>
+          <li>Proximity (Hall) sensors for detecting the position of the garage door</li>
+          <li>Temperature and humidity sensors for monitoring the environment</li>
+          <li>Light sensors for detecting ambient light levels</li>
+          <li>Air quality sensors</li>
+          <li>Microphones for presence detection</li>
+
+        </ul>
+        <p>If you are interested in the details of the two-ways long range remote, it is presented in <a href="../long-range-2ways/index.html"> this page</a> project.
+            A system sketch is shown in the <a href="../garage-remote/design/Garage Remote - System.png" target="_blank" rel="noopener">block diagram</a> below.</p>
+        </p>
+      
+        </section>
+
+      <section class="project-status">
+        <h2>Project Status</h2>
+        <p>The project is at its first iteration. The radio stacks have been implemented and
+            basic functionality to send commands, receive acknowledgements and provide visual feedback to the user 
+            by means of LED indicators is working. On the Zigbee side, the integration with the existing network is
+            working, still with some bugs in software, mainly due to my limited experience with the Zigbee protocol
+            and development tools for that. A third party proximity sensor give feedback to the HA 
+            integration about the garage door state (open/closed).
+        </p>
+        <p>Next steps include enclosure design and optimization of BOM and layout, replacing
+          the radio kits with radio modules or chip downs.
+        </p>
+      </section>
+
+      <section class="designs-row">
+        <article class="design-card" style="grid-column: span 2;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1;">
+            <div style="display: flex; flex-direction: column;">
+              <a href="design/receiver_board_and_motor.jpg" target="_blank" rel="noopener" style="flex: 1; display: flex; align-items: center; justify-content: center;">
+                <img src="design/receiver_board_and_motor.jpg" alt="Board Assembly Top side" style="width:100%;height:auto;max-height:100%;object-fit:contain;" />
+              </a>
+            </div>
+            <div style="display: flex; flex-direction: column;">
+              <a href="design/receiver_board_close.jpg" target="_blank" rel="noopener" style="flex: 1; display: flex; align-items: center; justify-content: center;">
+                <img src="design/receiver_board_close.jpg" alt="Board Assembly Bottom side" style="width:100%;height:auto;max-height:100%;object-fit:contain;" />
+              </a>
+            </div>
+          <a href="#manufacturing-files" class="back">↓ Download manufacturing files</a>
+          </div>
+          <div style="margin-top: 12px; text-align: center; flex-shrink: 0;">
+          </div>
+        </article>
+        <article class="design-card" style="grid-column: span 2;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1;">
+            <div style="display: flex; flex-direction: column;">
+              <a href="design/altium3D.bmp" target="_blank" rel="noopener" style="flex: 1; display: flex; align-items: center; justify-content: center;">
+                <img src="design/altium3D.bmp" alt="3D model render from Altium" style="width:100%;height:auto;max-height:100%;object-fit:contain;" />
+              </a>
+            </div>
+            <div style="display: flex; flex-direction: column;">
+              <a href="design/Screenshot_garage_HA.jpg" target="_blank" rel="noopener" style="flex: 1; display: flex; align-items: center; justify-content: center;">
+                <img src="design/Screenshot_garage_HA.jpg" alt="Mechanical Assembly" style="width:100%;height:auto;max-height:100%;object-fit:contain;" />
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="designs">
+        <article class="design-card">
+          <h3>Simplified Block Diagram of the dual band receiver: </h3>
+          <a href="design/Garage_controller_architecture.png" target="_blank" rel="noopener">
+            <img src="design/Garage_controller_architecture.png" alt="Garage controller architecture" class="diagram" />
+          </a>
+          <div class="meta">High-level block diagram</div>
+        </article>
+
+        <article class="design-card">
+          <h3>System Overview</a>: </h3>
+          <a href="../garage-remote/design/Garage Remote - System.png" target="_blank" rel="noopener">
+            <img src="../garage-remote/design/Garage Remote - System.png" alt="Garage Remote System diagram" />
+          </a>
+          <div class="meta">System integration diagram</div>
+        </article>
+      </section>
+
+      <section style="margin-top:20px;">
+        <h3>System Description</h3>
+        <p>
+            A dedicated remote communicates with the controller using the SubG ISM band and a proprietary protocol (<a href="../long-range-2ways/index.html">see 2-ways remote details</a>):
+        </p>
+        <ul>
+          <li>Long range</li>
+          <li>More capable of penetrating walls and doors (for garage or other closed environments)</li>
+          <li>Virtually no protocol overhead, optimizing battery life and startup time (responsivity)</li>
+        </ul>
+        <p>
+          The controller communicates with the remote using a proprietary SubG protocol. Optionally, it can be equipped with a 2G4 Multiprotocol SoC to integrate with automation networks. At that time, I was eager to learn some Zigbee basics, so I chose Zigbee. However, the Multiprotocol SoC can also support BLE, Thread, and other protocols.
+        </p>
+        <p>
+          A dual band SoC would be ideal. However, for simplicity, I decided to isolate the two controllers. I chose an EFR32FG23 for SubG and an EFR32MG24 for 2G4. The choice of these two families was mainly driven by my familiarity with Silabs’ SDK and the available support at that time. Although the xG25 had already been released and the xG28 was approaching general availability, I opted for the older xG23 because there were well-supported development kits that allowed me to start prototyping without custom hardware. Silabs SoCs and development tools are the ones I know best, as I work at Silabs. However, there are plenty of other SoCs from other vendors with similar characteristics that would also do the job.
+        </p>
+        <p>
+          The modularity of this approach, with two separate SoCs, each with access to the output relay or transistor, also allows cost savings where only one wireless technology is needed. The most common use cases I saw were:
+        </p>
+        <ul>
+          <li><strong>Remote only</strong>: simple stand-alone, long range (replaces weak implementations like the one installed in my home)</li>
+          <li><strong>Home automation only</strong>: happy with the standard remote but wants to add the port/gate to home/office automation</li>
+          <li><strong>HA + third-party remote</strong>, e.g. a Zigbee remote</li>
+          <li><strong>HA + BLE link</strong> (the multiprotocol SoC can run concurrent stacks, like Zigbee and BLE)</li>
+        </ul>
+        <p>
+          Power Supply input: there are two options for connecting the power supply to the controllers:
+          <ul>
+            <li><strong>USB-C connector</strong> for 5V USB power, typical DYI applications</li>
+            <li><strong>Terminal block</strong> accepting a wide range of input voltages, from 9V to 36V, more suitable for fixed installations, where 12V or 24V are commonly available
+              in low voltage power systems.</li>
+          </ul>
+        </p>
+
+        <p>
+          Actuator output: To generalize and make this project more attractive to users with different motors and AUX inputs, I wired two options to each controller:
+        </p>
+        <ul>
+          <li>
+            A cheap power MOSFET, in open drain configuration, exposing drain and grounded source on a terminal block. Works well in installations where the Dual Band Controller is supplied by a dedicated and isolated power supply.
+          </li>
+          <li>
+            An isolated solid-state relay, also exposing its drain and source on a terminal block, but in this case both nodes are isolated from ground. This is more expensive but might be required in installations where the Dual Band Controller and the motor controller are supplied by the same net, the aux input is at a different potential than the common ground, or simply to avoid ground loops. Safety norms might also require this isolation barrier between devices.
+          </li>
+        </ul>
+        <p>Other features:</p>
+        <ul>
+          <li><strong>QWIIC connector</strong> for Sparkfun I2C sensors and actuators. </li>
+          <li>One general purpose <strong>I2C connector with interrupt</strong> signal, for external sensors, actuators and displays. </li>
+          <li><strong>Two user buttons</strong>, for local control and configuration. </li>
+          <li><strong>Two LEDs</strong>, for local status indication and Zigbee identification. </li>
+          <li>One debug port (<strong>SWD</strong>) for each controller. </li>
+          <li>Two reset button for manually resetting each controller. </li>
+          <li>ESD/TVS protections at buttons and cabled interfaces (debug). </li>
+        </ul>
+      </section>
+
+      <section style="margin-top:20px;">
+        <h3>Download Manufacturing Files</h3>
+        <p>Manufacturing files and documentation are available for download in this section.</p>
+        <p>If you want to play further with this idea, develop smarter software than I did, or simply want to make your own cool remote with pre-compiled files, you can download the files below,
+        order your PCB, components and assemble it yourself or alternatively get it manufactured by any fab house with assembly services.
+        </p>
+        <p>For access to Altium <strong>source files</strong>, please <a href="../../contact-form.html">reach out to me</a>.</p>
+
+        
+        <h4>Manufacturing Document Lists</h4>
+        <p>The Manufacturing Document Lists (MDL) summarize all files needed to manufacture and assemble the controller board. The design is very flexible in terms of sensor configurations
+          and power options, however I only released and tested the <strong>Dual Band USB version (variant A)</strong> with temperature, relative humidity and light sensors only. If you are interested in a specific set of features, please <a href="../../contact-form.html">contact me</a>.
+
+        </p>
+        <div class="browse-tiles">
+          <a class="browse-tile" href="design/01-PL-MDL-002-A-01.PDF" target="_blank" rel="noopener">
+            <span class="label"><span class="icon">📄</span> 03-EL-MDL-002-A Rev 01 — Manufacturing Document List for variant A - Dual Band USB (PDF)</span>
+            <span class="meta">Open PDF</span>
+          </a>
+        </div>
+        <h4 id="manufacturing-files">Browse manufacturing folders</h4>
+        <div class="browse-tiles">
+          <a class="browse-tile" href="design/PCA-002-A Rev 01/" target="_blank" rel="noopener">
+            <span class="label"><span class="icon">📁</span> PCA-002-A Rev 01 - Board Assembly</span>
+            <span class="meta">Schematic, BOM & Assembly Drawings</span>
+          </a>
+          <a class="browse-tile" href="design/PCB-002 Rev 01/" target="_blank" rel="noopener">
+            <span class="label"><span class="icon">📁</span> PCB-002 Rev 01 - Bare Board</span>
+            <span class="meta">PCB Manufacturing files</span>
+          </a>
+        </div>
+        <h4 id="manufacturing-files">Precompiled Firmware</h4>
+        <div class="browse-tiles">
+          <a class="browse-tile" href="design/007_relay_control_receiver_915MHz.hex" download>
+            <span class="label"><span class="icon">📄</span> SubG 2-ways controller for custom remote (HEX)</span>
+            <span class="meta">Download</span>
+          </a>
+          <a class="browse-tile" href="design/010_zigbee_remote_router.hex" download>
+            <span class="label"><span class="icon">📄</span> Zigbee Controller (HEX)</span>
+            <span class="meta">Download</span>
+          </a>
+        </div>
+      </section>
+    </div>
+    <div id="site-footer"></div>
+    <script>
+      // Shared header/footer loader with smarter relative link resolution
+      (function() {
+        const underProjects = window.location.pathname.includes('/projects/');
+        const underAbout = window.location.pathname.includes('/about/');
+        const rootPrefix = underProjects ? '../../' : (underAbout ? '../' : '');
+        function resolveHref(raw){
+          if(!raw) return raw; if(/^(https?:|mailto:|#)/i.test(raw)) return raw;
+          if(underProjects && raw.startsWith('projects/')) return '../' + raw.slice('projects/'.length);
+          if((underProjects || underAbout) && !raw.startsWith('../')) return rootPrefix + raw;
+          return raw;
+        }
+        function resolveSrc(raw){ if(!raw) return raw; if(/^(https?:|data:)/i.test(raw)) return raw; if((underProjects || underAbout) && !raw.startsWith('../')) return rootPrefix + raw; return raw; }
+        function prefixAttrs(root){
+          root.querySelectorAll('[data-href]').forEach(a=>a.setAttribute('href', resolveHref(a.getAttribute('data-href'))));
+          root.querySelectorAll('[data-src]').forEach(el=>el.setAttribute('src', resolveSrc(el.getAttribute('data-src'))));
+        }
+        async function loadFragment(id, path){
+          const el = document.getElementById(id); if(!el) return;
+          try{ const res = await fetch(rootPrefix + path, {cache:'no-store'}); if(!res.ok) throw new Error(res.status+' '+res.statusText); const html = await res.text(); el.innerHTML = html; prefixAttrs(el);
+            if (id === 'site-header') { const wm = el.querySelector('.watermark'); if (wm) { document.querySelectorAll('.watermark').forEach((n,i)=>{ if(i>0) n.remove(); }); document.body.prepend(wm); } }
+            // Remove bottom icon on project pages
+            if (id === 'site-footer' && underProjects) {
+              const icon = el.querySelector('.bottom-icon');
+              if (icon) icon.remove();
+            }
+          }catch(err){ console.error('Failed to load fragment', path, err); }
+        }
+        document.body.style.paddingTop = 'calc(var(--nav-height, 64px) + 24px)';
+        loadFragment('site-header', 'partials/header.html');
+        loadFragment('site-footer', 'partials/footer.html');
+      })();
+
+      // Dropdown behavior (click toggle + keyboard accessibility)
+      (function() {
+        // Wait for header to load before attaching dropdown
+        setTimeout(function() {
+          const dropdownItem = document.querySelector('.dropdown');
+          const toggle = document.querySelector('.dropdown-toggle');
+          const navLink = document.querySelector('.dropdown .nav-link');
+          const menu = document.querySelector('.dropdown-menu');
+          if (!toggle || !menu || !navLink) return;
+
+          function openMenu() {
+            menu.style.display = 'block';
+            toggle.setAttribute('aria-expanded', 'true');
+            if (navLink) navLink.setAttribute('aria-expanded', 'true');
+          }
+          function closeMenu() {
+            menu.style.display = 'none';
+            toggle.setAttribute('aria-expanded', 'false');
+            if (navLink) navLink.setAttribute('aria-expanded', 'false');
+          }
+
+          // Toggle on click - both the arrow AND the "Projects" text
+          const clickHandler = function(e) {
+            e.stopPropagation();
+            const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+            if (isOpen) closeMenu(); else openMenu();
+          };
+          
+          toggle.addEventListener('click', clickHandler);
+          navLink.addEventListener('click', clickHandler);
+
+          // Close on outside click
+          document.addEventListener('click', function() { closeMenu(); });
+
+          // Close on Escape
+          document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
+
+          // Keyboard: open menu with ArrowDown and focus first item
+          const keydownHandler = function(e) {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              openMenu();
+              const first = menu.querySelector('a');
+              if (first) first.focus();
+            }
+          };
+          
+          toggle.addEventListener('keydown', keydownHandler);
+          navLink.addEventListener('keydown', keydownHandler);
+
+          const links = Array.from(menu.querySelectorAll('a'));
+          links.forEach((a, i) => {
+            a.addEventListener('keydown', function(e) {
+              if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                const next = links[i+1] || links[0];
+                next.focus();
+              }
+              if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                const prev = links[i-1] || toggle;
+                prev.focus();
+              }
+            });
+          });
+        }, 100);
+      })();
+    </script>
+  </body>
+</html>

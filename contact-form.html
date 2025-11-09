@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact form - Coffee and Chips</title>
+    <style>
+        :root {
+            --accent: #666;
+            --bg: #e8e6e3;
+            --muted: #666;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            color: #111;
+            background-color: var(--bg);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: var(--accent);
+            margin-bottom: 1em;
+        }
+
+        .feedback-form {
+            background: rgba(255, 255, 255, 0.72);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(11,95,255,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            font-family: inherit;
+            background: rgba(255, 255, 255, 0.65);
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        select {
+            background-color: rgba(255, 255, 255, 0.65);
+        }
+
+        button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 150ms ease, background-color 150ms ease;
+        }
+
+        button:hover {
+            background-color: #0a4dd8;
+            transform: translateY(-1px);
+        }
+
+        .success-message {
+            display: none;
+            background-color: #e6f4ea;
+            color: #1e8e3e;
+            padding: 16px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div id="site-header"></div>
+    <div class="container">
+        <h1>Reach out to me ;-)</h1>
+        <form class="feedback-form" id="feedbackForm" action="https://formspree.io/f/mdkppdgb" method="POST">
+            <input type="hidden" name="_subject" value="New idea/feedback from Coffee and Chips">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="_replyto" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+                <label for="type">Type (optional)</label>
+                <select id="type" name="type">
+                    <option value="">Select a type...</option>
+                    <option value="idea">Project Idea</option>
+                    <option value="question">Question</option>
+                    <option value="comment">Comment</option>
+                    <option value="bug">Bug Report</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea id="message" name="message" required placeholder="Share your thoughts, ideas, or questions..."></textarea>
+            </div>
+            <input type="hidden" name="_next" value="/contact-form.html?submitted=true">
+            <button type="submit">Send Message</button>
+        </form>
+        <div id="successMessage" class="success-message">
+            Thank you for your message! I'll take a look at it soon.
+        </div>
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </div>
+    <div id="site-footer"></div>
+    <script>
+        // Shared header/footer loader with smarter relative link resolution
+        (function() {
+            const underProjects = window.location.pathname.includes('/projects/');
+            const underAbout = window.location.pathname.includes('/about/');
+            const rootPrefix = (underProjects || underAbout) ? '../' : '';
+            function resolveHref(raw){
+                if(!raw) return raw;
+                if(/^(https?:|mailto:|#)/i.test(raw)) return raw;
+                if(underProjects && raw.startsWith('projects/')) return '../' + raw.slice('projects/'.length);
+                if((underProjects || underAbout) && !raw.startsWith('../')) return rootPrefix + raw;
+                return raw;
+            }
+            function resolveSrc(raw){
+                if(!raw) return raw;
+                if(/^(https?:|data:)/i.test(raw)) return raw;
+                if((underProjects || underAbout) && !raw.startsWith('../')) return rootPrefix + raw;
+                return raw;
+            }
+            function prefixAttrs(root){
+                root.querySelectorAll('[data-href]').forEach(a=>a.setAttribute('href', resolveHref(a.getAttribute('data-href'))));
+                root.querySelectorAll('[data-src]').forEach(el=>el.setAttribute('src', resolveSrc(el.getAttribute('data-src'))));
+            }
+            async function loadFragment(id, path){
+                const el = document.getElementById(id); if(!el) return;
+                try{
+                    const res = await fetch(rootPrefix + path, {cache:'no-store'});
+                    if(!res.ok) throw new Error(res.status+' '+res.statusText);
+                    const html = await res.text();
+                    el.innerHTML = html; prefixAttrs(el);
+                    if (id === 'site-header') {
+                        const wm = el.querySelector('.watermark');
+                        if (wm) {
+                            document.querySelectorAll('.watermark').forEach((n,i)=>{ if(i>0) n.remove(); });
+                            document.body.prepend(wm);
+                        }
+                    }
+                    const toggle = el.querySelector('.dropdown-toggle');
+                    const label = el.querySelector('.dropdown .nav-link');
+                    const menu = el.querySelector('.dropdown-menu');
+                    if(menu && (toggle || label)){
+                        function openMenu(){ menu.style.display='block'; if(toggle) toggle.setAttribute('aria-expanded','true'); if(label) label.setAttribute('aria-expanded','true'); }
+                        function closeMenu(){ menu.style.display='none'; if(toggle) toggle.setAttribute('aria-expanded','false'); if(label) label.setAttribute('aria-expanded','false'); }
+                        const bind=(btn)=>{ if(!btn) return; btn.addEventListener('click', function(e){ e.stopPropagation(); const isOpen=(toggle||label).getAttribute('aria-expanded')==='true'; isOpen?closeMenu():openMenu(); }); btn.addEventListener('keydown', function(e){ if(e.key==='ArrowDown'||e.key==='Enter'||e.key===' '){ e.preventDefault(); openMenu(); const first=menu.querySelector('a'); if(first) first.focus(); }}); };
+                        bind(toggle); bind(label);
+                        document.addEventListener('click', closeMenu);
+                        document.addEventListener('keydown', function(e){ if (e.key==='Escape') closeMenu(); });
+                        const links = Array.from(menu.querySelectorAll('a'));
+                        links.forEach((a,i)=>a.addEventListener('keydown', function(e){ if (e.key==='ArrowDown'){ e.preventDefault(); (links[i+1]||links[0]).focus(); } if (e.key==='ArrowUp'){ e.preventDefault(); (links[i-1]||toggle).focus(); } }));
+                    }
+                }catch(err){ console.error('Failed to load fragment', path, err); }
+            }
+            document.body.style.paddingTop = 'calc(var(--nav-height, 64px) + 24px)';
+            loadFragment('site-header', 'partials/header.html');
+            loadFragment('site-footer', 'partials/footer.html');
+        })();
+
+        // Show success message if the URL has ?submitted=true
+        if (window.location.search.includes('submitted=true')) {
+            document.getElementById('successMessage').style.display = 'block';
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

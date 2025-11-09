@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PCB-001 Rev 02 — Files</title>
+    <style>
+      body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin: 0; padding: 24px; background: #e8e6e3; color: #111; }
+      .container { max-width: 900px; margin: 0 auto; }
+      a { color: #0b5fff; text-decoration: none; }
+      header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+      h1 { margin: 0 0 8px 0; font-size: 1.3rem; }
+      .back { font-size: 0.95rem; color: #666; }
+      .browse-tiles { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+      .browse-tiles a { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border-radius:8px; background: rgba(255,255,255,0.35); color: inherit; border: 1px solid rgba(0,0,0,0.06); }
+      .browse-tiles a:hover { background: rgba(255,255,255,0.5); border-color: rgba(0,0,0,0.12); }
+      .label { display:flex; align-items:center; gap:10px; }
+      .label .icon { width:18px; height:18px; opacity:0.85; }
+      @media (max-width: 480px) { .container { padding: 16px; } }
+    </style>
+  </head>
+  <body>
+    <div id="site-header"></div>
+    <div class="container">
+      <header>
+        <div>
+          <h1>PCB-001 Rev 02 — Bare Board Fabrication Files</h1>
+          <div class="meta">PCB documentation and fabrication data.</div>
+        </div>
+        <nav style="display:flex; gap:12px;">
+          <a class="back" href="../../index.html#manufacturing-files">← Back to project</a>
+        </nav>
+      </header>
+
+      <section style="margin-top:16px;">
+        <h3>Folders</h3>
+        <div class="browse-tiles">
+          <a href="03-EL-FAB-001-02/">
+            <span class="label"><span class="icon">📁</span> 03-EL-FAB-001-02 - Gerbers, NC Drill, etc.</span>
+            <span class="meta">Navigate Folder</span>
+          </a>
+          <a href="03-EL-PNP-001-02/">
+            <span class="label"><span class="icon">📁</span> 03-EL-PNP-001-02 - Pick & Place</span>
+            <span class="meta">Navigate Folder</span>
+          </a>
+        </div>
+        <h3 style="margin-top:16px;">Downloads</h3>
+        <div class="browse-tiles">
+          <a href="03-EL-PCB-001-02.PDF" target="_blank" rel="noopener">
+            <span class="label"><span class="icon">📄</span> 03-EL-PCB-001-02.PDF PCB Manufacturing Specifications, including Stack-up</span>
+            <span class="meta">Open PDF</span>
+          </a>
+          <a href="03-EL-CPL-001-02.PDF" target="_blank" rel="noopener">
+            <span class="label"><span class="icon">📄</span> 03-EL-CPL-001-02.PDF - Component Placement Drawings</span>
+            <span class="meta">Open PDF</span>
+          </a>
+          <a href="03-EL-FAB-001-02.zip" download>
+            <span class="label"><span class="icon">🗜️</span> 03-EL-FAB-001-02.zip - Gerbers, NC Drill, etc.</span>
+            <span class="meta">Download</span>
+          </a>
+          <a href="03-EL-PNP-001-02.zip" download>
+            <span class="label"><span class="icon">🗜️</span> 03-EL-PNP-001-02.zip - Pick & Place</span>
+            <span class="meta">Download</span>
+          </a>
+        </div>
+      </section>
+    </div>
+    <div id="site-footer"></div>
+    <script>
+      (function(){
+        const seg = window.location.pathname.replace(/\\/g,'/').split('/').filter(Boolean);
+        const rootPrefix = '../'.repeat(Math.max(0, seg.length - 1));
+        const underProjects = seg.includes('projects');
+        const underAbout = seg.includes('about');
+        function resolveHref(raw){
+          if(!raw) return raw; if(/^(https?:|mailto:|#)/i.test(raw)) return raw;
+          if(underProjects && raw.startsWith('projects/')) return '../' + raw.slice('projects/'.length);
+          if((underProjects || underAbout) && !raw.startsWith('../')) return rootPrefix + raw;
+          return raw;
+        }
+        function resolveSrc(raw){ if(!raw) return raw; if(/^(https?:|data:)/i.test(raw)) return raw; if((underProjects || underAbout) && !raw.startsWith('../')) return rootPrefix + raw; return raw; }
+        function prefixAttrs(root){
+          root.querySelectorAll('[data-href]').forEach(a=>a.setAttribute('href', resolveHref(a.getAttribute('data-href'))));
+          root.querySelectorAll('[data-src]').forEach(el=>el.setAttribute('src', resolveSrc(el.getAttribute('data-src'))));
+        }
+        async function loadFragment(id, path){
+          const el = document.getElementById(id); if(!el) return;
+          try{ const res = await fetch(rootPrefix + path, {cache:'no-store'}); if(!res.ok) throw new Error(res.status+' '+res.statusText); const html = await res.text(); el.innerHTML = html; prefixAttrs(el);
+            if (id === 'site-header') { const wm = el.querySelector('.watermark'); if (wm) { document.querySelectorAll('.watermark').forEach((n,i)=>{ if(i>0) n.remove(); }); document.body.prepend(wm); } }
+            if (id === 'site-footer' && underProjects) { const icon = el.querySelector('.bottom-icon'); if (icon) icon.remove(); }
+            const toggle = el.querySelector('.dropdown-toggle'); const menu = el.querySelector('.dropdown-menu');
+            if(toggle && menu){ function openMenu(){ menu.style.display='block'; toggle.setAttribute('aria-expanded','true'); }
+              function closeMenu(){ menu.style.display='none'; toggle.setAttribute('aria-expanded','false'); }
+              toggle.addEventListener('click', function(e){ e.stopPropagation(); (this.getAttribute('aria-expanded')==='true') ? closeMenu() : openMenu(); });
+              document.addEventListener('click', closeMenu); document.addEventListener('keydown', function(e){ if (e.key==='Escape') closeMenu(); });
+            }
+          }catch(err){ console.error('Failed to load fragment', path, err); }
+        }
+        document.body.style.paddingTop = 'calc(var(--nav-height, 64px) + 24px)';
+        loadFragment('site-header', 'partials/header.html');
+        loadFragment('site-footer', 'partials/footer.html');
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <style>
+      .blk { fill: #ffffff; stroke: #0b3158; stroke-width: 2; }
+      .title { font: 600 18px 'Segoe UI', Roboto, Arial, sans-serif; fill: #0b3158; }
+      .txt { font: 14px 'Segoe UI', Roboto, Arial, sans-serif; fill: #333; }
+      .note { font: italic 12px 'Segoe UI', Roboto, Arial, sans-serif; fill: #666; }
+      .arrow { stroke: #0b5fff; stroke-width: 2.5; marker-end: url(#arrowHead); }
+      .bus { stroke-dasharray: 6 6; stroke: #7a99ff; stroke-width: 2.5; marker-end: url(#arrowHead); }
+    </style>
+    <marker id="arrowHead" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#0b5fff" />
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0b3158" flood-opacity="0.2" />
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="720" fill="#f4f6f8"/>
+  <text x="600" y="42" text-anchor="middle" class="title" font-size="24">USB UPS — Raspberry Pi Hat Block Diagram</text>
+
+  <!-- Left input: USB-C 5V -->
+  <rect x="50" y="90" width="200" height="90" rx="10" class="blk" filter="url(#shadow)"/>
+  <text x="150" y="120" text-anchor="middle" class="title">USB-C IN</text>
+  <text x="150" y="142" text-anchor="middle" class="txt">5V DC</text>
+  <text x="150" y="160" text-anchor="middle" class="note">(PD optional)</text>
+
+  <!-- Power path / protection -->
+  <rect x="300" y="90" width="220" height="120" rx="10" class="blk" filter="url(#shadow)"/>
+  <text x="410" y="120" text-anchor="middle" class="title">Power Path &amp; Protection</text>
+  <text x="410" y="144" text-anchor="middle" class="txt">Input OR-ing / OVP / OCP</text>
+  <text x="410" y="164" text-anchor="middle" class="txt">Ideal diode / TVS</text>
+
+  <!-- Battery charger -->
+  <rect x="570" y="90" width="220" height="120" rx="10" class="blk" filter="url(#shadow)"/>
+  <text x="680" y="120" text-anchor="middle" class="title">Li-Ion/LiPo Charger</text>
+  <text x="680" y="144" text-anchor="middle" class="txt">CC/CV with temp sense</text>
+  <text x="680" y="164" text-anchor="middle" class="txt">Thermal regulation</text>
+
+  <!-- Battery pack -->
+  <rect x="840" y="90" width="220" height="120" rx="10" class="blk" filter="url(#shadow)"/>
+  <text x="950" y="120" text-anchor="middle" class="title">Battery Pack</text>
+  <text x="950" y="144" text-anchor="middle" class="txt">1S LiPo / Li-Ion</text>
+  <text x="950" y="164" text-anchor="middle" class="txt">Protection (NTC/PCM)</text>
+
+  <!-- Top arrows chain -->
+  <line x1="250" y1="135" x2="300" y2="135" class="arrow"/>
+  <line x1="520" y1="135" x2="570" y2="135" class="arrow"/>
+  <line x1="790" y1="135" x2="840" y2="135" class="arrow"/>
+
+  <!-- Measurement block -->
+  <rect x="300" y="260" width="220" height="120" rx="10" class="blk" filter="url(#shadow)"/>
+  <text x="410" y="288" text-anchor="middle" class="title">Voltage/Current Monitor</text>
+  <text x="410" y="312" text-anchor="middle" class="txt">INA219/INA226-class</text>
+  <text x="410" y="332" text-anchor="middle" class="txt">Shunt + ADC</text>
+
+  <!-- DC/DC Regulator -->
+  <rect x="570" y="260" width="220" height="120" rx="10" class="blk" filter="url(#shadow)"/>
+  <text x="680" y="292" text-anchor="middle" class="title">Buck/Boost Regulator</text>
+  <text x="680" y="316" text-anchor="middle" class="txt">5V output to Pi</text>
+  <text x="680" y="336" text-anchor="middle" class="txt">Efficiency &gt; 90%</text>
+
+  <!-- Load switch -->
+  <rect x="840" y="260" width="220" height="120" rx="10" class="blk" filter="url(#shadow)"/>
+  <text x="950" y="292" text-anchor="middle" class="title">Load Switch / Ideal Diode</text>
+  <text x="950" y="316" text-anchor="middle" class="txt">Controlled 5V rail</text>
+  <text x="950" y="336" text-anchor="middle" class="txt">Soft-start</text>
+
+  <!-- Raspberry Pi -->
+  <rect x="840" y="460" width="220" height="140" rx="10" class="blk" filter="url(#shadow)"/>
+  <text x="950" y="492" text-anchor="middle" class="title">Raspberry Pi</text>
+  <text x="950" y="516" text-anchor="middle" class="txt">5V / 3.3V GPIO</text>
+  <text x="950" y="536" text-anchor="middle" class="txt">I2C (SDA/SCL)</text>
+
+  <!-- Controller / MCU (optional) -->
+  <rect x="570" y="460" width="220" height="140" rx="10" class="blk" filter="url(#shadow)"/>
+  <text x="680" y="492" text-anchor="middle" class="title">Controller / MCU</text>
+  <text x="680" y="516" text-anchor="middle" class="txt">Supervision, events</text>
+  <text x="680" y="536" text-anchor="middle" class="txt">Safe shutdown logic</text>
+
+  <!-- Arrows between mid chain -->
+  <line x1="520" y1="320" x2="570" y2="320" class="arrow"/>
+  <line x1="790" y1="320" x2="840" y2="320" class="arrow"/>
+  <line x1="950" y1="380" x2="950" y2="460" class="arrow"/>
+
+  <!-- USB IN to Monitor branch -->
+  <line x1="410" y1="210" x2="410" y2="260" class="arrow"/>
+
+  <!-- Battery to Regulator path -->
+  <line x1="950" y1="210" x2="950" y2="260" class="arrow"/>
+
+  <!-- I2C Bus between Monitor/MCU and Pi -->
+  <line x1="520" y1="300" x2="570" y2="300" class="bus"/>
+  <line x1="680" y1="460" x2="680" y2="380" class="bus"/>
+  <line x1="680" y1="380" x2="950" y2="380" class="bus"/>
+  <text x="710" y="370" class="note">I2C Bus (SDA/SCL)</text>
+
+  <!-- GPIO lines for safe shutdown / status -->
+  <line x1="680" y1="600" x2="950" y2="600" class="bus"/>
+  <text x="815" y="620" text-anchor="middle" class="note">GPIO: PWR_FAIL, SHUTDOWN, CHG_STAT</text>
+
+  <!-- Notes -->
+  <text x="60" y="700" class="note">Illustrative only — exact components TBD (e.g., BQ25895 charger, INA219 monitor, TPS61090 boost etc.)</text>
+</svg>

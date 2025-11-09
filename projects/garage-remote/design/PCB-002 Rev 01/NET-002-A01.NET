@@ -1,0 +1,714 @@
+Wire List
+
+<<< Component List >>>
+PTS645SL43SMTR92                BTN0           CK_PTS645SL43SMTR92
+PTS645SL43SMTR92                BTN1           CK_PTS645SL43SMTR92
+GRM155R71H103KA88               C100           C0402
+GRM155R71H103KA88               C101           C0402
+GRM155R71H103KA88               C102           C0402
+CAP CER 0603 X5R 10uF 16V 10%   C200           C0603
+GRM155R61C105KA12               C201           C0402
+GRM155R61C105KA12               C202           C0402
+CAP CER 0603 X5R 10uF 16V 10%   C203           C0603
+GRM155R71C104KA88D              C204           C0402
+GRM155R71C104KA88D              C205           C0402
+GRM155R71C104KA88D              C206           C0402
+GRM155R71C104KA88D              C207           C0402
+GRM155R71C104KA88D              C208           C0402
+GRM155R71C104KA88D              C209           C0402
+GRM155R71C104KA88D              C210           C0402
+ESD9C3.3ST5G                    D100           SODFL100X40-2L
+ESD9C3.3ST5G                    D101           SODFL100X40-2L
+SMF48A-E3-08                    D103           VISHAY_DIOM280180X108N
+SMF48A-E3-08                    D104           VISHAY_DIOM280180X108N
+NSP4201MR6                      D200           SOP95P275X110-6N
+SS3P3-M3                        D201           DO220AA
+PUSB3AB4Z                       D202           SON50P100X50-10L
+SS3P3-M3                        D203           DO220AA
+PUSB3AB4Z                       D204           SON50P100X50-10L
+SMF48A-E3-08                    D205           VISHAY_DIOM280180X108N
+MINISMDC050F-2                  F200           FUSC4632X09N
+MINISMDC030F-2                  F201           FUSC4632X09N
+742792022                       FB200          COIL_0805_H0.9
+2601-1102                       J100           WAGO_2601-1102
+2601-1102                       J101           WAGO_2601-1102
+2601-1102                       J102           WAGO_2601-1102
+USB4125-GF-A-0190               J200           GCT_USB4125-GF-A-0190
+2601-1102                       J201           WAGO_2601-1102
+QPC02SXGN-RC                    JP200          JUMPER_2PIN
+G3VM-61UR                       K100           OMRON_G3VM-21UR10
+LTST-C190KGKT                   LED0           LITEON_LTST-C190KSKT
+VLMS1300-GS08                   LED1           VISHAY_LEDC1608X80N
+LTST-C190KGKT                   LED200         LITEON_LTST-C190KSKT
+LOGO LIGHT                      LOGO200        LOGO_LIGHT_SM
+LOGO HUMID                      LOGO201        LOGO_HUMID_3.2X3.2_SM
+LOGO MIC L                      LOGO202        LOGO_MIC_L_SM
+LOGO HALL                       LOGO203        LOGO_HALL_SM
+LOGO MIC R                      LOGO204        LOGO_MIC_R_SM
+NPTH 3.4MM                      M202           NPTH340
+NPTH 3.4MM                      M203           NPTH340
+NPTH 3.4MM                      M204           NPTH340
+NPTH 3.4MM                      M205           NPTH340
+PTH 3.4MM                       M206           MTG340_T800_B1000
+LOGO ESD 4.5MM                  MARK200        LOGO ESD 4.5MM
+BOARD INFO FRAME 19MM           MARK201        BOARD INFO FRAME SILK-Footpri
+ICS-43434                       MIC200         TDK_ICS-43434
+ICS-43434                       MIC201         TDK_ICS-43434
+3131-40MS3BK00R4                P100           WCON_3131-40MS3BK00R4_FIT
+3131-40MS3BK00R4                P101           WCON_3131-40MS3BK00R4_FIT
+3132-10MS3BK00R3                P102           WCON 3132-10MS3xK00x3
+3131-40MS3BK00R4                P103           WCON_3131-40MS3BK00R4_FIT
+3131-40MS3BK00R4                P104           WCON_3131-40MS3BK00R4_FIT
+3132-10MS3BK00R3                P105           WCON 3132-10MS3xK00x3
+PBC03SAAN                       P106           HDR_M254-1X3
+PBC03SAAN                       P107           HDR_M254-1X3
+M20-9990546                     P200           HARWIN_M20-9990546
+WF1001A-WM04ER1                 P201           WCON_WF1001A-WM04E-4
+PBC02SAAN                       P202           SULLINS_PBC02SAAN
+DMN6040SSD-13                   Q100           DIODES_SOIC127P600X170-8L
+RC0402JR-07100RL                R100           R0402
+RC0402JR-07100RL                R101           R0402
+RC0402JR-072KL                  R102           R0402
+RC0402JR-07100RL                R103           R0402
+RC0402JR-072KL                  R104           R0402
+RC0402FR-07100KL?               R105           R0402
+RES 0402 3.3K 1/16W 1% 100ppm   R106           R0402
+RES 0402 3.3K 1/16W 1% 100ppm   R107           R0402
+RC0402JR-072KL                  R108           R0402
+RC0402JR-072KL                  R109           R0402
+RC0402JR-07100RL                R110           R0402
+RC0402JR-072KL                  R111           R0402
+RC0402JR-07100RL                R112           R0402
+RC0402JR-072KL                  R113           R0402
+RC0402JR-07100RL                R114           R0402
+RES 0201 5.1K 1/20W 1% 200ppm   R200           R0201
+RES 0201 5.1K 1/20W 1% 200ppm   R201           R0201
+RC0402JR-072KL                  R202           R0402
+RC0402FR-07100KL?               R203           R0402
+RC0402JR-07100RL                R204           R0402
+RC0402JR-07100RL                R205           R0402
+RC0402FR-07100KL?               R206           R0402
+RES 0402 0.1R 1/16W 1% 800ppm   R207           R0402
+NCP15WF104F03RC                 RT100          R0402
+SOLDER BRIDGE_1MM_SHORT         SB100          SOLDER BRIDGE_1MM_SHORT
+SOLDER BRIDGE_1MM_SHORT         SB101          SOLDER BRIDGE_1MM_SHORT
+SOLDER BRIDGE_1MM_SHORT         SB102          SOLDER BRIDGE_1MM_SHORT
+SOLDER BRIDGE_1MM_SHORT         SB103          SOLDER BRIDGE_1MM_SHORT
+SOLDER BRIDGE_1MM_SHORT         SB104          SOLDER BRIDGE_1MM_SHORT
+SOLDER BRIDGE_1MM_SHORT         SB200          SOLDER BRIDGE_1MM_SHORT
+PTS810 SJM 250 SMTR LFS         SW100          SW_PTS810SJM250SMTRLFS
+PTS810 SJM 250 SMTR LFS         SW101          SW_PTS810SJM250SMTRLFS
+TEST POINT SMD 1.27MM           TP100          TP_1.27_SMD
+TEST POINT SMD 1.27MM           TP101          TP_1.27_SMD
+TEST POINT SMD 1.27MM           TP102          TP_1.27_SMD
+TEST POINT SMD 1.27MM           TP103          TP_1.27_SMD
+TEST POINT SMD 1.27MM           TP105          TP_1.27_SMD
+5000                            TP106          KEYSTONE_5000
+5000                            TP107          KEYSTONE_5000
+5000                            TP108          KEYSTONE_5000
+5000                            TP109          KEYSTONE_5000
+5000                            TP110          KEYSTONE_5000
+5000                            TP111          KEYSTONE_5000
+TEST POINT SMD 1.27MM           TP112          TP_1.27_SMD
+TEST POINT SMD 1.27MM           TP113          TP_1.27_SMD
+TEST POINT SMD 1.27MM           TP114          TP_1.27_SMD
+TEST POINT SMD 1.27MM           TP115          TP_1.27_SMD
+TEST POINT SMD 1.27MM           TP116          TP_1.27_SMD
+TEST POINT SMD 1.27MM           TP117          TP_1.27_SMD
+5000                            TP118          KEYSTONE_5000
+5000                            TP119          KEYSTONE_5000
+5000                            TP120          KEYSTONE_5000
+5000                            TP121          KEYSTONE_5000
+5000                            TP122          KEYSTONE_5000
+5000                            TP123          KEYSTONE_5000
+5000                            TP124          KEYSTONE_5000
+5000                            TP125          KEYSTONE_5000
+5000                            TP126          KEYSTONE_5000
+5000                            TP127          KEYSTONE_5000
+5000                            TP128          KEYSTONE_5000
+5000                            TP129          KEYSTONE_5000
+5000                            TP130          KEYSTONE_5000
+5000                            TP131          KEYSTONE_5000
+5000                            TP200          KEYSTONE_5000
+5000                            TP201          KEYSTONE_5000
+5000                            TP202          KEYSTONE_5000
+5000                            TP203          KEYSTONE_5000
+5000                            TP204          KEYSTONE_5000
+5000                            TP205          KEYSTONE_5000
+TC1262-3.3VDB                   U200           SOT230P700X180-4N
+BME688                          U201           BOSCH_BME688
+VEML6035                        U202           SENS_VISH_VEML6035_GM
+SHT40-AD1F-R2                   U203           SENSIRION_DFN150X150X65-4N
+TMAG5273A1QDBVR                 U204           SOT95P280X145-6N
+TMR 6-2411WIR                   U205           TRACO_TMR_6-2411WIR
+
+<<< Wire List >>>
+
+  NODE  REFERENCE  PIN #   PIN NAME       PIN TYPE    PART VALUE
+
+[00172] VMCU
+        C202       2       2              PASSIVE     GRM155R61C105KA12
+        C203       2       2              PASSIVE     CAP CER 0603 X5R 10uF 16V 10%
+        C204       1       1              PASSIVE     GRM155R71C104KA88D
+        C205       2       2              PASSIVE     GRM155R71C104KA88D
+        C206       2       2              PASSIVE     GRM155R71C104KA88D
+        C207       2       2              PASSIVE     GRM155R71C104KA88D
+        C208       2       2              PASSIVE     GRM155R71C104KA88D
+        C209       2       2              PASSIVE     GRM155R71C104KA88D
+        C210       2       2              PASSIVE     GRM155R71C104KA88D
+        D202       1       CH1            PASSIVE     PUSB3AB4Z
+        D202       10      NC4            PASSIVE     PUSB3AB4Z
+        D204       1       CH1            PASSIVE     PUSB3AB4Z
+        D204       10      NC4            PASSIVE     PUSB3AB4Z
+        K100       1       1              PASSIVE     G3VM-61UR
+        LED0       2       A              PASSIVE     LTST-C190KGKT
+        LED1       1       A              PASSIVE     VLMS1300-GS08
+        LED200     2       A              PASSIVE     LTST-C190KGKT
+        MIC200     2       LR             INPUT       ICS-43434
+        MIC200     5       VDD            POWER       ICS-43434
+        MIC201     5       VDD            POWER       ICS-43434
+        P101       2       2              PASSIVE     3131-40MS3BK00R4
+        P102       1       1              PASSIVE     3132-10MS3BK00R3
+        P104       2       2              PASSIVE     3131-40MS3BK00R4
+        P105       1       1              PASSIVE     3132-10MS3BK00R3
+        P200       1       1              PASSIVE     M20-9990546
+        P201       2       2              PASSIVE     WF1001A-WM04ER1
+        R105       2       2              PASSIVE     RC0402FR-07100KL?
+        R106       2       2              PASSIVE     RES 0402 3.3K 1/16W 1% 100ppm
+        R107       2       2              PASSIVE     RES 0402 3.3K 1/16W 1% 100ppm
+        R203       2       2              PASSIVE     RC0402FR-07100KL?
+        R204       2       2              PASSIVE     RC0402JR-07100RL
+        R206       2       2              PASSIVE     RC0402FR-07100KL?
+        R207       1       1              PASSIVE     RES 0402 0.1R 1/16W 1% 800ppm
+        R207       2       2              PASSIVE     RES 0402 0.1R 1/16W 1% 800ppm
+        TP201      1       1              PASSIVE     5000
+        U200       3       VOUT           OUTPUT      TC1262-3.3VDB
+        U201       2       CSB            INPUT       BME688
+        U201       6       VDDIO          POWER       BME688
+        U201       8       VDD            POWER       BME688
+        U202       6       VDD            POWER       VEML6035
+        U203       3       VDD            POWER       SHT40-AD1F-R2
+        U204       4       VCC            POWER       TMAG5273A1QDBVR
+
+[00171] US1_TX_P1
+        P101       4       4              PASSIVE     3131-40MS3BK00R4
+        P104       4       4              PASSIVE     3131-40MS3BK00R4
+
+[00170] US1_RX_P3
+        P101       6       6              PASSIVE     3131-40MS3BK00R4
+        P104       6       6              PASSIVE     3131-40MS3BK00R4
+
+[00169] US1_CS_P7
+        P101       10      10             PASSIVE     3131-40MS3BK00R4
+        P104       10      10             PASSIVE     3131-40MS3BK00R4
+
+[00168] US1_CLK_P5
+        P101       8       8              PASSIVE     3131-40MS3BK00R4
+        P104       8       8              PASSIVE     3131-40MS3BK00R4
+
+[00167] US0_TX_4186_F6
+        P100       19      19             PASSIVE     3131-40MS3BK00R4
+        P102       5       5              PASSIVE     3132-10MS3BK00R3
+        P106       2       2              PASSIVE     PBC03SAAN
+
+[00166] US0_RX_4186_F7
+        P100       20      20             PASSIVE     3131-40MS3BK00R4
+        P102       4       4              PASSIVE     3132-10MS3BK00R3
+        P106       1       1              PASSIVE     PBC03SAAN
+
+[00165] SWO_4186_F2
+        P100       15      15             PASSIVE     3131-40MS3BK00R4
+        P102       6       6              PASSIVE     3132-10MS3BK00R3
+
+[00164] SWDIO_4186_F0
+        P100       13      13             PASSIVE     3131-40MS3BK00R4
+        P102       7       7              PASSIVE     3132-10MS3BK00R3
+
+[00163] SWCLK_4186_F1
+        P100       14      14             PASSIVE     3131-40MS3BK00R4
+        P102       8       8              PASSIVE     3132-10MS3BK00R3
+
+[00162] SSR_OUT_2
+        D104       1       A              PASSIVE     SMF48A-E3-08
+        J101       3       P2-1           PASSIVE     2601-1102
+        J101       4       P2-2           PASSIVE     2601-1102
+        K100       4       4              PASSIVE     G3VM-61UR
+        TP128      1       1              PASSIVE     5000
+
+[00161] SSR_OUT_1
+        D104       2       C              PASSIVE     SMF48A-E3-08
+        J101       1       P1-1           PASSIVE     2601-1102
+        J101       2       P1-2           PASSIVE     2601-1102
+        K100       3       3              PASSIVE     G3VM-61UR
+        TP127      1       1              PASSIVE     5000
+
+[00160] SSR_K
+        K100       2       2              PASSIVE     G3VM-61UR
+        R108       2       2              PASSIVE     RC0402JR-072KL
+        R109       2       2              PASSIVE     RC0402JR-072KL
+        TP122      1       1              PASSIVE     5000
+
+[00159] SDA
+        D202       5       CH4            PASSIVE     PUSB3AB4Z
+        D202       6       NC1            PASSIVE     PUSB3AB4Z
+        D204       4       CH3            PASSIVE     PUSB3AB4Z
+        D204       7       NC1            PASSIVE     PUSB3AB4Z
+        P101       16      16             PASSIVE     3131-40MS3BK00R4
+        P200       5       5              PASSIVE     M20-9990546
+        P201       3       3              PASSIVE     WF1001A-WM04ER1
+        R106       1       1              PASSIVE     RES 0402 3.3K 1/16W 1% 100ppm
+        SB103      2       2              PASSIVE     SOLDER BRIDGE_1MM_SHORT
+        U201       3       SDI            I/O         BME688
+        U202       2       SDA            I/O         VEML6035
+        U203       1       SDA            I/O         SHT40-AD1F-R2
+        U204       6       SDA            I/O         TMAG5273A1QDBVR
+
+[00158] SCL
+        D202       4       CH3            PASSIVE     PUSB3AB4Z
+        D202       7       NC1            PASSIVE     PUSB3AB4Z
+        D204       5       CH4            PASSIVE     PUSB3AB4Z
+        D204       6       NC1            PASSIVE     PUSB3AB4Z
+        P101       15      15             PASSIVE     3131-40MS3BK00R4
+        P200       4       4              PASSIVE     M20-9990546
+        P201       4       4              PASSIVE     WF1001A-WM04ER1
+        R107       1       1              PASSIVE     RES 0402 3.3K 1/16W 1% 100ppm
+        SB101      2       2              PASSIVE     SOLDER BRIDGE_1MM_SHORT
+        U201       4       SCK            INPUT       BME688
+        U202       5       SCL            INPUT       VEML6035
+        U203       2       SCL            INPUT       SHT40-AD1F-R2
+        U204       1       SCL            I/O         TMAG5273A1QDBVR
+
+[00157] PTI_FRM_4186_F19
+        P100       32      32             PASSIVE     3131-40MS3BK00R4
+        P102       9       9              PASSIVE     3132-10MS3BK00R3
+
+[00156] PTI_DAT_4186_F20
+        P100       33      33             PASSIVE     3131-40MS3BK00R4
+        P102       10      10             PASSIVE     3132-10MS3BK00R3
+
+[00155] PD03_P26
+        P104       29      29             PASSIVE     3131-40MS3BK00R4
+        R113       1       1              PASSIVE     RC0402JR-072KL
+
+[00154] PC09_P29
+        P101       32      32             PASSIVE     3131-40MS3BK00R4
+        P104       32      32             PASSIVE     3131-40MS3BK00R4
+
+[00153] PC08_4264_P31
+        P104       34      34             PASSIVE     3131-40MS3BK00R4
+        TP118      1       1              PASSIVE     5000
+
+[00152] PC08_4186_P31
+        P101       34      34             PASSIVE     3131-40MS3BK00R4
+        TP106      1       1              PASSIVE     5000
+
+[00151] PC06_4264_P33
+        P104       36      36             PASSIVE     3131-40MS3BK00R4
+        TP119      1       1              PASSIVE     5000
+
+[00150] PC04_4264_P35
+        P104       38      38             PASSIVE     3131-40MS3BK00R4
+        TP120      1       1              PASSIVE     5000
+
+[00149] PC04_4186_P35
+        P101       38      38             PASSIVE     3131-40MS3BK00R4
+        TP107      1       1              PASSIVE     5000
+
+[00148] PB04_P26
+        P101       29      29             PASSIVE     3131-40MS3BK00R4
+        R104       1       1              PASSIVE     RC0402JR-072KL
+
+[00147] PB02_4264_P19
+        P104       22      22             PASSIVE     3131-40MS3BK00R4
+        R111       1       1              PASSIVE     RC0402JR-072KL
+
+[00146] PB02_4186_P19
+        P101       22      22             PASSIVE     3131-40MS3BK00R4
+        R102       1       1              PASSIVE     RC0402JR-072KL
+
+[00145] PB00_4264_P15
+        P104       18      18             PASSIVE     3131-40MS3BK00R4
+        TP114      1       1              PASSIVE     TEST POINT SMD 1.27MM
+
+[00144] PB00_4186_P15
+        P101       18      18             PASSIVE     3131-40MS3BK00R4
+        TP102      1       1              PASSIVE     TEST POINT SMD 1.27MM
+
+[00143] PA06_4264_P8
+        P104       11      11             PASSIVE     3131-40MS3BK00R4
+        SB102      1       1              PASSIVE     SOLDER BRIDGE_1MM_SHORT
+
+[00142] PA06_4186_P8
+        P101       11      11             PASSIVE     3131-40MS3BK00R4
+        SB100      1       1              PASSIVE     SOLDER BRIDGE_1MM_SHORT
+
+[00141] PA04_4186_P14
+        P101       17      17             PASSIVE     3131-40MS3BK00R4
+        P104       17      17             PASSIVE     3131-40MS3BK00R4
+        TP103      1       1              PASSIVE     TEST POINT SMD 1.27MM
+        TP115      1       1              PASSIVE     TEST POINT SMD 1.27MM
+
+[00140] OUT_P
+        D103       2       C              PASSIVE     SMF48A-E3-08
+        J100       1       P1-1           PASSIVE     2601-1102
+        J100       2       P1-2           PASSIVE     2601-1102
+        Q100       5       D2             PASSIVE     DMN6040SSD-13
+        Q100       6       D2             PASSIVE     DMN6040SSD-13
+        Q100       7       D1             PASSIVE     DMN6040SSD-13
+        Q100       8       D1             PASSIVE     DMN6040SSD-13
+        TP121      1       1              PASSIVE     5000
+
+[00134] NetSB200_2
+        SB200      2       2              PASSIVE     SOLDER BRIDGE_1MM_SHORT
+        TP204      1       1              PASSIVE     5000
+        U204       3       GND (TEST)     PASSIVE     TMAG5273A1QDBVR
+
+[00133] NetR112_1
+        R112       1       1              PASSIVE     RC0402JR-07100RL
+        SW101      3       3              PASSIVE     PTS810 SJM 250 SMTR LFS
+        SW101      4       4              PASSIVE     PTS810 SJM 250 SMTR LFS
+
+[00132] NetR109_1
+        R109       1       1              PASSIVE     RC0402JR-072KL
+        SB102      2       2              PASSIVE     SOLDER BRIDGE_1MM_SHORT
+        TP109      1       1              PASSIVE     5000
+
+[00131] NetR108_1
+        R108       1       1              PASSIVE     RC0402JR-072KL
+        SB100      2       2              PASSIVE     SOLDER BRIDGE_1MM_SHORT
+        TP108      1       1              PASSIVE     5000
+
+[00130] NetR103_1
+        R103       1       1              PASSIVE     RC0402JR-07100RL
+        SW100      3       3              PASSIVE     PTS810 SJM 250 SMTR LFS
+        SW100      4       4              PASSIVE     PTS810 SJM 250 SMTR LFS
+
+[00129] NetQ100_4
+        Q100       4       G2             PASSIVE     DMN6040SSD-13
+        R110       2       2              PASSIVE     RC0402JR-07100RL
+
+[00128] NetQ100_2
+        Q100       2       G1             PASSIVE     DMN6040SSD-13
+        R101       2       2              PASSIVE     RC0402JR-07100RL
+
+[00121] NetP104_28
+        P104       28      28             PASSIVE     3131-40MS3BK00R4
+        TP117      1       1              PASSIVE     TEST POINT SMD 1.27MM
+
+[00120] NetP104_27
+        P104       27      27             PASSIVE     3131-40MS3BK00R4
+        TP116      1       1              PASSIVE     TEST POINT SMD 1.27MM
+
+[00114] NetP104_14
+        P104       14      14             PASSIVE     3131-40MS3BK00R4
+        TP113      1       1              PASSIVE     TEST POINT SMD 1.27MM
+
+[00112] NetP104_12
+        P104       12      12             PASSIVE     3131-40MS3BK00R4
+        TP112      1       1              PASSIVE     TEST POINT SMD 1.27MM
+
+[00111] NetP104_5
+        P104       5       5              PASSIVE     3131-40MS3BK00R4
+        TP111      1       1              PASSIVE     5000
+
+[00110] NetP104_3
+        P104       3       3              PASSIVE     3131-40MS3BK00R4
+        TP110      1       1              PASSIVE     5000
+
+[00071] NetP101_14
+        P101       14      14             PASSIVE     3131-40MS3BK00R4
+        TP101      1       1              PASSIVE     TEST POINT SMD 1.27MM
+
+[00069] NetP101_12
+        P101       12      12             PASSIVE     3131-40MS3BK00R4
+        TP100      1       1              PASSIVE     TEST POINT SMD 1.27MM
+
+[00068] NetP101_5
+        P101       5       5              PASSIVE     3131-40MS3BK00R4
+        TP131      1       1              PASSIVE     5000
+
+[00067] NetP101_3
+        P101       3       3              PASSIVE     3131-40MS3BK00R4
+        TP130      1       1              PASSIVE     5000
+
+[00041] NetLED200_1
+        LED200     1       K              PASSIVE     LTST-C190KGKT
+        R202       1       1              PASSIVE     RC0402JR-072KL
+
+[00040] NetF201_2
+        F201       2       2              PASSIVE     MINISMDC030F-2
+        P202       1       1              PASSIVE     PBC02SAAN
+        TP205      1       1              PASSIVE     5000
+        U205       2       +Vin           POWER       TMR 6-2411WIR
+
+[00039] NetF200_1
+        F200       1       1              PASSIVE     MINISMDC050F-2
+        FB200      2       2              PASSIVE     742792022
+
+[00038] NetD205_2
+        D205       2       C              PASSIVE     SMF48A-E3-08
+        F201       1       1              PASSIVE     MINISMDC030F-2
+        J201       1       P1-1           PASSIVE     2601-1102
+        J201       2       P1-2           PASSIVE     2601-1102
+
+[00035] NetD203_2
+        D203       2       A              PASSIVE     SS3P3-M3
+        P202       2       2              PASSIVE     PBC02SAAN
+        U205       6       +Vout          POWER       TMR 6-2411WIR
+
+[00034] NetD201_2
+        D201       2       A              PASSIVE     SS3P3-M3
+        F200       2       2              PASSIVE     MINISMDC050F-2
+
+[00031] NetD200_3
+        D200       3       I/O            PASSIVE     NSP4201MR6
+        J200       B5      CC2            PASSIVE     USB4125-GF-A-0190
+        R201       1       1              PASSIVE     RES 0201 5.1K 1/20W 1% 200ppm
+
+[00030] NetD200_1
+        D200       1       I/O            PASSIVE     NSP4201MR6
+        J200       A5      CC1            PASSIVE     USB4125-GF-A-0190
+        R200       1       1              PASSIVE     RES 0201 5.1K 1/20W 1% 200ppm
+
+[00029] NetBTN1_3
+        BTN1       3       3              PASSIVE     PTS645SL43SMTR92
+        BTN1       4       4              PASSIVE     PTS645SL43SMTR92
+        R114       1       1              PASSIVE     RC0402JR-07100RL
+
+[00028] NetBTN0_3
+        BTN0       3       3              PASSIVE     PTS645SL43SMTR92
+        BTN0       4       4              PASSIVE     PTS645SL43SMTR92
+        J102       3       P2-1           PASSIVE     2601-1102
+        J102       4       P2-2           PASSIVE     2601-1102
+        R100       1       1              PASSIVE     RC0402JR-07100RL
+
+[00027] LIGHT_SNS_INT
+        P101       7       7              PASSIVE     3131-40MS3BK00R4
+        P104       7       7              PASSIVE     3131-40MS3BK00R4
+        R203       1       1              PASSIVE     RC0402FR-07100KL?
+        TP202      1       1              PASSIVE     5000
+        U202       3       INT            OUTPUT      VEML6035
+
+[00026] LED1
+        LED1       2       K              PASSIVE     VLMS1300-GS08
+        R104       2       2              PASSIVE     RC0402JR-072KL
+        R113       2       2              PASSIVE     RC0402JR-072KL
+
+[00025] LED0
+        LED0       1       K              PASSIVE     LTST-C190KGKT
+        R102       2       2              PASSIVE     RC0402JR-072KL
+        R111       2       2              PASSIVE     RC0402JR-072KL
+
+[00024] I2S_WS_P24
+        MIC200     6       SD             PASSIVE     ICS-43434
+        MIC201     6       SD             PASSIVE     ICS-43434
+        P101       27      27             PASSIVE     3131-40MS3BK00R4
+
+[00023] I2S_SD_P25
+        MIC200     4       SCK            INPUT       ICS-43434
+        MIC201     4       SCK            INPUT       ICS-43434
+        P101       28      28             PASSIVE     3131-40MS3BK00R4
+        TP105      1       1              PASSIVE     TEST POINT SMD 1.27MM
+
+[00022] I2S_SCK_P37
+        MIC200     1       WS             INPUT       ICS-43434
+        MIC201     1       WS             INPUT       ICS-43434
+        P100       4       4              PASSIVE     3131-40MS3BK00R4
+
+[00021] I2C0_SDA_4264_P13
+        P104       16      16             PASSIVE     3131-40MS3BK00R4
+        SB103      1       1              PASSIVE     SOLDER BRIDGE_1MM_SHORT
+
+[00020] I2C0_SCL_4264_P12
+        P104       15      15             PASSIVE     3131-40MS3BK00R4
+        SB101      1       1              PASSIVE     SOLDER BRIDGE_1MM_SHORT
+
+[00019] GND
+        C100       2       2              PASSIVE     GRM155R71H103KA88
+        C101       2       2              PASSIVE     GRM155R71H103KA88
+        C102       2       2              PASSIVE     GRM155R71H103KA88
+        C200       1       1              PASSIVE     CAP CER 0603 X5R 10uF 16V 10%
+        C201       1       1              PASSIVE     GRM155R61C105KA12
+        C202       1       1              PASSIVE     GRM155R61C105KA12
+        C203       1       1              PASSIVE     CAP CER 0603 X5R 10uF 16V 10%
+        C204       2       2              PASSIVE     GRM155R71C104KA88D
+        C205       1       1              PASSIVE     GRM155R71C104KA88D
+        C206       1       1              PASSIVE     GRM155R71C104KA88D
+        C207       1       1              PASSIVE     GRM155R71C104KA88D
+        C208       1       1              PASSIVE     GRM155R71C104KA88D
+        C209       1       1              PASSIVE     GRM155R71C104KA88D
+        C210       1       1              PASSIVE     GRM155R71C104KA88D
+        D100       2       2              PASSIVE     ESD9C3.3ST5G
+        D101       2       2              PASSIVE     ESD9C3.3ST5G
+        D103       1       A              PASSIVE     SMF48A-E3-08
+        D200       2       VN             POWER       NSP4201MR6
+        D202       3       GND1           POWER       PUSB3AB4Z
+        D202       8       GND2           POWER       PUSB3AB4Z
+        D204       3       GND1           POWER       PUSB3AB4Z
+        D204       8       GND2           POWER       PUSB3AB4Z
+        D205       1       A              PASSIVE     SMF48A-E3-08
+        J100       3       P2-1           PASSIVE     2601-1102
+        J100       4       P2-2           PASSIVE     2601-1102
+        J200       A12     GND            POWER       USB4125-GF-A-0190
+        J200       B12     GND            POWER       USB4125-GF-A-0190
+        J200       SH1     SH1            PASSIVE     USB4125-GF-A-0190
+        J200       SH2     SH2            PASSIVE     USB4125-GF-A-0190
+        J200       SH3     SH3            PASSIVE     USB4125-GF-A-0190
+        J200       SH4     SH4            PASSIVE     USB4125-GF-A-0190
+        J201       3       P2-1           PASSIVE     2601-1102
+        J201       4       P2-2           PASSIVE     2601-1102
+        M206       1       1              PASSIVE     PTH 3.4MM
+        MIC200     3       GND            POWER       ICS-43434
+        MIC201     2       LR             INPUT       ICS-43434
+        MIC201     3       GND            POWER       ICS-43434
+        P100       2       2              PASSIVE     3131-40MS3BK00R4
+        P100       38      38             PASSIVE     3131-40MS3BK00R4
+        P101       1       1              PASSIVE     3131-40MS3BK00R4
+        P101       39      39             PASSIVE     3131-40MS3BK00R4
+        P102       2       2              PASSIVE     3132-10MS3BK00R3
+        P103       2       2              PASSIVE     3131-40MS3BK00R4
+        P103       38      38             PASSIVE     3131-40MS3BK00R4
+        P104       1       1              PASSIVE     3131-40MS3BK00R4
+        P104       39      39             PASSIVE     3131-40MS3BK00R4
+        P105       2       2              PASSIVE     3132-10MS3BK00R3
+        P106       3       3              PASSIVE     PBC03SAAN
+        P107       3       3              PASSIVE     PBC03SAAN
+        P200       3       3              PASSIVE     M20-9990546
+        P201       1       1              PASSIVE     WF1001A-WM04ER1
+        Q100       1       S1             PASSIVE     DMN6040SSD-13
+        Q100       3       S2             PASSIVE     DMN6040SSD-13
+        R100       2       2              PASSIVE     RC0402JR-07100RL
+        R103       2       2              PASSIVE     RC0402JR-07100RL
+        R112       2       2              PASSIVE     RC0402JR-07100RL
+        R114       2       2              PASSIVE     RC0402JR-07100RL
+        R200       2       2              PASSIVE     RES 0201 5.1K 1/20W 1% 200ppm
+        R201       2       2              PASSIVE     RES 0201 5.1K 1/20W 1% 200ppm
+        R202       2       2              PASSIVE     RC0402JR-072KL
+        R204       1       1              PASSIVE     RC0402JR-07100RL
+        R205       1       1              PASSIVE     RC0402JR-07100RL
+        R205       2       2              PASSIVE     RC0402JR-07100RL
+        RT100      1       1              PASSIVE     NCP15WF104F03RC
+        SB200      1       1              PASSIVE     SOLDER BRIDGE_1MM_SHORT
+        U200       2       GND            POWER       TC1262-3.3VDB
+        U200       4       GND            POWER       TC1262-3.3VDB
+        U201       1       GND            POWER       BME688
+        U201       5       SDO            I/O         BME688
+        U201       7       GND            POWER       BME688
+        U202       1       GND            POWER       VEML6035
+        U203       4       VSS            POWER       SHT40-AD1F-R2
+        U204       2       GND            POWER       TMAG5273A1QDBVR
+        U205       1       -Vin           POWER       TMR 6-2411WIR
+        U205       7       -Vout          POWER       TMR 6-2411WIR
+
+[00018] BTN1
+        BTN1       1       1              PASSIVE     PTS645SL43SMTR92
+        BTN1       2       2              PASSIVE     PTS645SL43SMTR92
+        C102       1       1              PASSIVE     GRM155R71H103KA88
+        D101       1       1              PASSIVE     ESD9C3.3ST5G
+        P101       24      24             PASSIVE     3131-40MS3BK00R4
+        P104       24      24             PASSIVE     3131-40MS3BK00R4
+        TP129      1       1              PASSIVE     5000
+
+[00017] BTN0
+        BTN0       1       1              PASSIVE     PTS645SL43SMTR92
+        BTN0       2       2              PASSIVE     PTS645SL43SMTR92
+        C100       1       1              PASSIVE     GRM155R71H103KA88
+        D100       1       1              PASSIVE     ESD9C3.3ST5G
+        J102       1       P1-1           PASSIVE     2601-1102
+        J102       2       P1-2           PASSIVE     2601-1102
+        P101       20      20             PASSIVE     3131-40MS3BK00R4
+        P104       20      20             PASSIVE     3131-40MS3BK00R4
+        TP125      1       1              PASSIVE     5000
+
+[00016] A_RT
+        C101       1       1              PASSIVE     GRM155R71H103KA88
+        P100       3       3              PASSIVE     3131-40MS3BK00R4
+        P101       9       9              PASSIVE     3131-40MS3BK00R4
+        P103       3       3              PASSIVE     3131-40MS3BK00R4
+        P104       9       9              PASSIVE     3131-40MS3BK00R4
+        R105       1       1              PASSIVE     RC0402FR-07100KL?
+        RT100      2       2              PASSIVE     NCP15WF104F03RC
+        TP126      1       1              PASSIVE     5000
+
+[00015] ='US0_TX_'+subG_controller+'_F6'
+        P103       19      19             PASSIVE     3131-40MS3BK00R4
+        P105       5       5              PASSIVE     3132-10MS3BK00R3
+        P107       2       2              PASSIVE     PBC03SAAN
+
+[00014] ='US0_RX_'+subG_controller+'_F7'
+        P103       20      20             PASSIVE     3131-40MS3BK00R4
+        P105       4       4              PASSIVE     3132-10MS3BK00R3
+        P107       1       1              PASSIVE     PBC03SAAN
+
+[00013] ='SWO_'+subG_controller+'_F2'
+        P103       15      15             PASSIVE     3131-40MS3BK00R4
+        P105       6       6              PASSIVE     3132-10MS3BK00R3
+
+[00012] ='SWDIO_'+subG_controller+'_F0'
+        P103       13      13             PASSIVE     3131-40MS3BK00R4
+        P105       7       7              PASSIVE     3132-10MS3BK00R3
+
+[00011] ='SWCLK_'+subG_controller+'_F1'
+        P103       14      14             PASSIVE     3131-40MS3BK00R4
+        P105       8       8              PASSIVE     3132-10MS3BK00R3
+
+[00010] ='PTI_FRM_'+subG_controller+'_F19'
+        P103       32      32             PASSIVE     3131-40MS3BK00R4
+        P105       9       9              PASSIVE     3132-10MS3BK00R3
+
+[00009] ='PTI_DAT_'+subG_controller+'_F20'
+        P103       33      33             PASSIVE     3131-40MS3BK00R4
+        P105       10      10             PASSIVE     3132-10MS3BK00R3
+
+[00008] ='PA07_'+zigbee_controller+'_P45'
+        P100       12      12             PASSIVE     3131-40MS3BK00R4
+        R101       1       1              PASSIVE     RC0402JR-07100RL
+        TP123      1       1              PASSIVE     5000
+
+[00007] ='PA07_'+subG_controller+'_P45'
+        P103       12      12             PASSIVE     3131-40MS3BK00R4
+        R110       1       1              PASSIVE     RC0402JR-07100RL
+        TP124      1       1              PASSIVE     5000
+
+[00006] ='PA05_'+zigbee_controller+'_P43'
+        D202       2       CH2            PASSIVE     PUSB3AB4Z
+        D202       9       NC3            PASSIVE     PUSB3AB4Z
+        P100       10      10             PASSIVE     3131-40MS3BK00R4
+        P200       2       2              PASSIVE     M20-9990546
+        R206       1       1              PASSIVE     RC0402FR-07100KL?
+        SB104      1       1              PASSIVE     SOLDER BRIDGE_1MM_SHORT
+        TP203      1       1              PASSIVE     5000
+        U204       5       I\N\T\         I/O         TMAG5273A1QDBVR
+
+[00005] ='PA05_'+subG_controller+'_P43'
+        P103       10      10             PASSIVE     3131-40MS3BK00R4
+        SB104      2       2              PASSIVE     SOLDER BRIDGE_1MM_SHORT
+
+[00004] ='#RESET_'+subG_controller+'_F4'
+        P103       17      17             PASSIVE     3131-40MS3BK00R4
+        P105       3       3              PASSIVE     3132-10MS3BK00R3
+        SW101      1       1              PASSIVE     PTS810 SJM 250 SMTR LFS
+        SW101      2       2              PASSIVE     PTS810 SJM 250 SMTR LFS
+
+[00003] #RESET_4186_F4
+        P100       17      17             PASSIVE     3131-40MS3BK00R4
+        P102       3       3              PASSIVE     3132-10MS3BK00R3
+        SW100      1       1              PASSIVE     PTS810 SJM 250 SMTR LFS
+        SW100      2       2              PASSIVE     PTS810 SJM 250 SMTR LFS
+
+[00002] 5VIN
+        D200       5       VP             PASSIVE     NSP4201MR6
+        FB200      1       1              PASSIVE     742792022
+        J200       A9      VBUS           PASSIVE     USB4125-GF-A-0190
+        J200       B9      VBUS           PASSIVE     USB4125-GF-A-0190
+
+[00001] 5V
+        C200       2       2              PASSIVE     CAP CER 0603 X5R 10uF 16V 10%
+        C201       2       2              PASSIVE     GRM155R61C105KA12
+        D201       1       C              PASSIVE     SS3P3-M3
+        D203       1       C              PASSIVE     SS3P3-M3
+        P100       37      37             PASSIVE     3131-40MS3BK00R4
+        P103       37      37             PASSIVE     3131-40MS3BK00R4
+        TP200      1       1              PASSIVE     5000
+        U200       1       VIN            INPUT       TC1262-3.3VDB
+

@@ -1,0 +1,3 @@
+Layer Pairs Export File for PCB: C:\Users\frmaggi\CheckOuts\03_HW_designs\002_relay_board_dual_band\PCB.PcbDoc
+LayersSetName=Top_Bot_Thru_Holes|DrillFile=03-el-fab-002-a01-roundholes.txt|DrillLayers=gtl,g1,g2,gbl
+LayersSetName=Top_Bot_Slot_Holes|DrillFile=03-el-fab-002-a01-slotholes.txt|DrillLayers=gtl,g1,g2,gbl

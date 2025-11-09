@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coffee & Chips</title>
+    <style>
+      :root {
+        --nav-height: 64px;
+        --accent: #0b5fff;
+        /* sober page background color */
+        --bg: #e8e6e3;
+        --muted: #666;
+        /* overlay opacity for dimming background (unused when no image) */
+        --bg-overlay-opacity: 0.36;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        color: #111;
+        /* background color fallback + image via CSS variable */
+        background-color: var(--bg);
+        /* no background image by default; use a sober background color */
+        background-image: none;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center center;
+        line-height: 1.5;
+        transition: background-image 250ms ease-in-out;
+      }
+
+      /* Top navigation */
+      .top-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--nav-height);
+        background: rgba(202, 198, 198, 0.97);
+        display: flex;
+        align-items: center;
+        z-index: 1000;
+      }
+
+      .nav-inner {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(11,95,255,0.1);
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        opacity: 0.95;
+        transition: opacity 150ms ease, transform 150ms ease;
+      }
+
+      .nav-logo:hover {
+        opacity: 1;
+        transform: translateY(-1px);
+      }
+
+      .nav-logo img {
+        display: block;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        height: var(--nav-height);
+      }
+
+      .nav-item {
+        position: relative;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: #0b3158;
+        text-decoration: none;
+        font-size: 0.95rem;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        height: 100%;
+        position: relative;
+      }
+
+      .nav-item::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background-color: var(--accent);
+        transform: scaleX(0);
+        transition: transform 200ms ease-out;
+      }
+
+      .nav-item:hover::after {
+        transform: scaleX(1);
+      }
+
+      /* Special styling for Contact nav item */
+      .nav-item:last-child::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -16px;
+        width: calc(100% + 32px);
+        height: 3px;
+        background-color: var(--accent);
+      }
+
+      /* background upload controls removed — cleaned up per request */
+
+      .logo {
+        font-weight: 700;
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 1.05rem;
+      }
+
+      /* Nav link hover effect */
+      .nav-link:hover {
+        color: var(--accent);
+      }
+      /* Dropdown menu for Projects */
+      .dropdown {
+        position: relative;
+      }
+      
+      .dropdown-toggle {
+        background: none;
+        border: none;
+        color: inherit;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
+        display: inline-block;
+        margin-left: 2px;
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 220px;
+        background: white;
+        border: 1px solid rgba(0,0,0,0.08);
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgba(11,95,255,0.12);
+        list-style: none;
+        padding: 8px 0;
+        margin-top: 0;
+        display: none;
+        z-index: 1100;
+      }
+
+      .dropdown-menu::before {
+        content: '';
+        position: absolute;
+        top: -6px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-left: 6px solid transparent;
+        border-right: 6px solid transparent;
+        border-bottom: 6px solid white;
+      }
+      .dropdown-menu li a {
+        display: block;
+        padding: 8px 16px;
+        color: #333;
+        text-decoration: none;
+        transition: all 150ms ease;
+      }
+      
+      .dropdown-menu li a:hover {
+        background: rgba(11,95,255,0.06);
+        color: var(--accent);
+        padding-left: 20px;
+      }
+
+      /* show menu on hover */
+      .dropdown:hover .dropdown-menu {
+        display: block;
+        animation: fadeIn 150ms ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateX(-50%) translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+
+      /* Give sections room under the fixed nav */
+      main {
+        padding-top: calc(var(--nav-height) + 24px);
+        /* ensure main/content sits above the background overlay */
+        position: relative;
+        z-index: 1;
+      }
+
+      .section {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 48px 16px;
+      }
+
+      /* Home bottom image styling */
+      .home-bottom-figure {
+        margin: 0;
+      }
+      .home-bottom-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+        /* Soft-cut the background so only the central subject remains prominent */
+        -webkit-mask-image: radial-gradient(circle at 50% 55%, rgba(0,0,0,1) 46%, rgba(0,0,0,0) 78%);
+                mask-image: radial-gradient(circle at 50% 55%, rgba(0,0,0,1) 46%, rgba(0,0,0,0) 78%);
+        -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+        -webkit-mask-size: 120% 120%; mask-size: 120% 120%;
+      }
+
+      .card {
+        padding: 14px;
+        border-radius: 8px;
+        /* match ribbon color */
+        background: rgba(202, 198, 198, 0.97);
+        border: 1px solid rgba(29,20,13,0.06);
+        color: #221a12;
+        box-shadow: 0 1px 6px rgba(23,18,14,0.04);
+      }
+
+      p.lead {
+        color: var(--muted);
+        margin: 0 0 8px 0;
+        font-size: 1.05rem;
+      }
+
+      /* Projects grid */
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+
+      .card {
+        padding: 14px;
+        border-radius: 8px;
+        /* match ribbon color with more transparency */
+        background: rgba(202, 198, 198, 0.72);
+        border: 1px solid rgba(29,20,13,0.06);
+        color: #221a12;
+        box-shadow: 0 1px 6px rgba(23,18,14,0.04);
+      }
+
+      /* Project card image */
+      .card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 6px;
+        box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+        margin: 8px 0 4px;
+      }
+      /* Long-range project thumbnail: fade top/bottom and reduce vertical size */
+      .thumb-fade {
+        height: 140px; /* reduce vertical footprint */
+        object-fit: cover; /* crop evenly */
+        /* fade edges similar in spirit to the radial mask used below */
+        -webkit-mask-image: linear-gradient(to bottom,
+          rgba(0,0,0,0) 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, rgba(0,0,0,0) 100%);
+                mask-image: linear-gradient(to bottom,
+          rgba(0,0,0,0) 0%, rgba(0,0,0,0.9) 16%, rgba(0,0,0,0.9) 84%, rgba(0,0,0,0) 100%);
+      }
+
+      footer {
+        padding: 24px 16px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      /* Background overlay to dim/fade the background image and improve foreground
+         contrast. Adjust --bg-overlay-opacity (0..1) as needed. */
+        /* Background overlay to dim/fade the background image and improve foreground
+           contrast. Adjust --bg-overlay-opacity (0..1) in :root as needed. */
+
+      .bg-overlay {
+        display: none; /* hide overlay when there is no background image */
+      }
+
+      @media (max-width: 600px) {
+        .nav-links { display: none; }
+      }
+
+      /* Contact link styles */
+      .contact-link {
+        color: var(--accent);
+        text-decoration: none;
+        cursor: pointer;
+        display: inline-block;
+        position: relative;
+        transition: all 150ms ease;
+      }
+
+      .contact-link:hover {
+        color: #0a4dd8;
+        transform: translateY(-1px);
+      }
+      /* Bottom-center decorative / CTA icon */
+      .bottom-icon {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 12px;
+        width: 48px;
+        height: 48px;
+        display: inline-block;
+        z-index: 1200;
+        transition: opacity 150ms ease, transform 150ms ease;
+        opacity: 0.95;
+      }
+      /* reset button appearance for the bottom icon so it looks like a plain image */
+      .bottom-icon {
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+      .bottom-icon img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .bottom-icon:hover {
+        transform: translateX(-50%) translateY(-4px);
+        opacity: 1;
+      }
+
+      /* Top-right background image ("coffee people") subtly melted into the page */
+      .corner-bg { position: fixed; top: 0; right: 0; z-index: 0; pointer-events: none; width: min(38vw, 520px); aspect-ratio: 4/3; overflow: hidden; }
+      /* Add a subtle texture + vignette overlay to push it further from the original */
+      .corner-bg::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0.18; mix-blend-mode:overlay; background:
+          /* fine crosshatch texture */
+          repeating-linear-gradient(135deg, rgba(0,0,0,0.06) 0 1px, rgba(255,255,255,0) 1px 4px),
+          /* gentle vignette from the corner */
+          radial-gradient(120% 100% at 100% 0%, rgba(0,0,0,0.30), rgba(0,0,0,0) 60%);
+      }
+      .corner-bg img { position: absolute; top: 0; right: 0; width: 100%; height: 100%; object-fit: cover;
+        /* more presence + grayscale restyle */
+        opacity: 0.22; filter: grayscale(1) contrast(1.28) brightness(0.96);
+        mix-blend-mode: multiply; /* softly blend with warm background */
+        /* melt edges into background from the top-right corner */
+        -webkit-mask-image: radial-gradient(100% 100% at 100% 0%, rgba(0,0,0,1) 55%, rgba(0,0,0,0) 100%);
+                mask-image: radial-gradient(100% 100% at 100% 0%, rgba(0,0,0,1) 55%, rgba(0,0,0,0) 100%);
+        /* tiny rotation/offset to further differentiate */
+        transform: translate(6px,-6px) rotate(-1.5deg) scale(1.04);
+      }
+      @media (max-width: 900px) { .corner-bg { width: min(46vw, 440px); } }
+      @media (max-width: 700px) { .corner-bg { display: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="site-header"></div>
+    <!-- Decorative top-right background image, blended into background -->
+    <figure class="corner-bg" aria-hidden="true">
+      <img src="assets/coffee people.jpg" alt="" loading="lazy" />
+    </figure>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <main>
+      <section id="home" class="section hero" aria-label="Home">
+        <h1>Welcome to Coffee & Chips — Franco's Home Page</h1>
+          <div id="home-lead" class="lead">Loading…</div>
+      </section>
+
+      <section id="about" class="section" aria-label="About me">
+        <!-- About content is loaded from about.html to keep it in a separate file -->
+        <div id="about-placeholder">Loading about…</div>
+      </section>
+
+      <section id="projects" class="section" aria-label="Projects">
+        <h2>Projects & Ideas</h2>
+        <p>Here are a few recent projects that have practical value for me, so I can put theory into practice and learn by doing.</p>
+          <div class="projects">
+          
+          <div class="card">
+            <h3><a href="projects/long-range-2ways/index.html">Long range 2-ways remote</a></h3>
+            <a href="projects/long-range-2ways/index.html" aria-label="Open Long range 2-ways remote project page">
+              <img class="thumb-fade" src="projects/long-range-2ways/design/photo_bottom.jpg" alt="Long range remote — bottom view" />
+            </a>
+            <p>SubG remote implementing two-ways communication for hand-shake with host.</p>
+          </div>
+
+          <div class="card">
+            <h3><a href="projects/garage-remote/index.html">Smart Gate and Garage Door Controller</a></h3>
+              <img class="thumb-fade" src="projects/garage-remote/design/receiver_board_and_motor.jpg" alt="Smart gate and garage door controller — receiver board and motor" />
+            <p>A smart retro-fit solution to integrate garage port or gate control into a home automation system. </p>
+          </div>
+          
+          <div class="card">
+          <h3><a href="projects/ideas/index.html">Ideas</a></h3>
+          <figure class="ideas-home-figure">
+          <img class="home-bottom-img" src="assets/designer.png" alt="Decorative designer image related to Coffee & Chips" />
+          <p>Explore innovative concepts and projects that blend technology with everyday
+             life. Contact me to share your ideas!</p>
+          </figure>
+          </div>
+        </div>
+      </section>
+
+  <section id="contact" class="section" aria-label="Contact">
+        <h2>Contact</h2>
+        <!-- Replace the href values with your real email and LinkedIn profile -->
+        <p>If you want to get in touch, you can reach me at:</p>
+        <ul>
+          <li>Message me using my <a href="contact-form.html" class="contact-link">contact form</a></li>
+          <li>Find me on LinkedIn: <a id="contact-linkedin" href="https://www.linkedin.com/in/franco-maggi-b437002" target="_blank" rel="noopener">franco.maggi</a></li>
+        </ul>
+      </section>
+
+   
+      
+    </main>
+    <div id="site-footer"></div>
+    <script>
+      // Shared header/footer loader with smarter relative link resolution
+      (function() {
+        const underProjects = window.location.pathname.includes('/projects/');
+        const underAbout = window.location.pathname.includes('/about/');
+        const rootPrefix = (underProjects || underAbout) ? '../' : '';
+
+        function resolveHref(raw) {
+          if (!raw) return raw;
+          if (/^(https?:|mailto:|#)/i.test(raw)) return raw;
+          // From within /projects/, turn 'projects/foo/...' into '../foo/...'
+          if (underProjects && raw.startsWith('projects/')) {
+            return '../' + raw.slice('projects/'.length);
+          }
+          // From within /about/ or /projects/, prefix root paths like index.html, assets/, contact-form.html
+          if ((underProjects || underAbout) && !raw.startsWith('../')) {
+            return rootPrefix + raw;
+          }
+          return raw;
+        }
+
+        function resolveSrc(raw) {
+          if (!raw) return raw;
+          if (/^(https?:|data:)/i.test(raw)) return raw;
+          if ((underProjects || underAbout) && raw && !raw.startsWith('../')) {
+            return rootPrefix + raw;
+          }
+          return raw;
+        }
+
+        function prefixAttrs(root) {
+          root.querySelectorAll('[data-href]').forEach(a => {
+            const v = a.getAttribute('data-href');
+            a.setAttribute('href', resolveHref(v));
+          });
+          root.querySelectorAll('[data-src]').forEach(el => {
+            const v = el.getAttribute('data-src');
+            el.setAttribute('src', resolveSrc(v));
+          });
+        }
+
+        async function loadFragment(id, path) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          try {
+            const res = await fetch(rootPrefix + path, { cache: 'no-store' });
+            if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
+            const html = await res.text();
+            el.innerHTML = html;
+            prefixAttrs(el);
+            // Ensure watermark is globally positioned under body on home, too
+            if (id === 'site-header') {
+              const wm = el.querySelector('.watermark');
+              if (wm) {
+                document.querySelectorAll('.watermark').forEach((n,i)=>{ if(i>0) n.remove(); });
+                document.body.prepend(wm);
+              }
+            }
+            // On top-level page only, remove bottom coffee icon from footer
+            if (id === 'site-footer' && !(underProjects || underAbout)) {
+              const icon = el.querySelector('.bottom-icon');
+              if (icon) icon.remove();
+            }
+            // attach dropdown behavior if header loaded
+            const toggle = el.querySelector('.dropdown-toggle');
+            const label = el.querySelector('.dropdown .nav-link');
+            const menu = el.querySelector('.dropdown-menu');
+            if (menu && (toggle || label)) {
+              function openMenu(){
+                menu.style.display='block';
+                if (toggle) toggle.setAttribute('aria-expanded','true');
+                if (label) label.setAttribute('aria-expanded','true');
+              }
+              function closeMenu(){
+                menu.style.display='none';
+                if (toggle) toggle.setAttribute('aria-expanded','false');
+                if (label) label.setAttribute('aria-expanded','false');
+              }
+              const bind = (btn)=>{
+                if (!btn) return;
+                btn.addEventListener('click', function(e){ e.stopPropagation(); const isOpen = (toggle||label).getAttribute('aria-expanded')==='true'; isOpen ? closeMenu() : openMenu(); });
+                btn.addEventListener('keydown', function(e){ if (e.key==='ArrowDown' || e.key==='Enter' || e.key===' '){ e.preventDefault(); openMenu(); const first = menu.querySelector('a'); if (first) first.focus(); }});
+              };
+              bind(toggle); bind(label);
+              document.addEventListener('click', closeMenu);
+              document.addEventListener('keydown', function(e){ if (e.key==='Escape') closeMenu(); });
+              const links = Array.from(menu.querySelectorAll('a'));
+              links.forEach((a,i)=>{
+                a.addEventListener('keydown', function(e){
+                  if (e.key==='ArrowDown'){ e.preventDefault(); (links[i+1]||links[0]).focus(); }
+                  if (e.key==='ArrowUp'){ e.preventDefault(); (links[i-1]||toggle).focus(); }
+                });
+              });
+            }
+          } catch(err) {
+            console.error('Failed to load fragment', path, err);
+          }
+        }
+        // push content under fixed header
+        document.body.style.paddingTop = 'calc(var(--nav-height, 64px) + 24px)';
+        loadFragment('site-header', 'partials/header.html');
+        loadFragment('site-footer', 'partials/footer.html');
+      })();
+    </script>
+    <script>
+      // Load the about fragment from about.html and insert into the #about section.
+      // Note: when opening files via file:// some browsers restrict fetch; use a local server
+      // during development (see README below).
+      (async function loadAbout() {
+        const target = document.getElementById('about');
+        const placeholder = document.getElementById('about-placeholder');
+        if (!target) return;
+        try {
+          const res = await fetch('about.html', {cache: 'no-store'});
+          if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
+          const html = await res.text();
+          // Insert the fragment (about.html should not include the <section> wrapper)
+          target.innerHTML = html;
+        } catch (err) {
+          console.error('Failed to load about.html', err);
+          if (placeholder) {
+            placeholder.innerHTML = '<h2>About this page</h2><p>Could not load content. ' +
+              'If you are opening this file directly (file://) try running a local server.</p>';
+          }
+        }
+      })();
+
+      // Load hero lead fragment (home-lead.html) into the #home-lead placeholder
+      (async function loadHomeLead() {
+        const target = document.getElementById('home-lead');
+        if (!target) return;
+        try {
+          const res = await fetch('home-lead.html', {cache: 'no-store'});
+          if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
+          const html = await res.text();
+          target.innerHTML = html;
+        } catch (err) {
+          console.error('Failed to load home-lead.html', err);
+          target.innerHTML = 'Welcome — could not load content.';
+        }
+      })();
+
+      // background upload removed — no client-side upload behavior
+
+      // Dropdown behavior (click toggle + keyboard accessibility)
+      (function() {
+        const toggle = document.querySelector('.dropdown-toggle');
+        const menu = document.querySelector('.dropdown-menu');
+        if (!toggle || !menu) return;
+
+        function openMenu() {
+          menu.style.display = 'block';
+          toggle.setAttribute('aria-expanded', 'true');
+        }
+        function closeMenu() {
+          menu.style.display = 'none';
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+
+        // Toggle on click
+        toggle.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const isOpen = this.getAttribute('aria-expanded') === 'true';
+          if (isOpen) closeMenu(); else openMenu();
+        });
+
+        // Close on outside click
+        document.addEventListener('click', function() { closeMenu(); });
+
+        // Close on Escape
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
+
+        // Keyboard: open menu with ArrowDown and focus first item
+        toggle.addEventListener('keydown', function(e) {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            openMenu();
+            const first = menu.querySelector('a');
+            if (first) first.focus();
+          }
+        });
+
+        const links = Array.from(menu.querySelectorAll('a'));
+        links.forEach((a, i) => {
+          a.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              const next = links[i+1] || links[0];
+              next.focus();
+            }
+            if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              const prev = links[i-1] || toggle;
+              prev.focus();
+            }
+          });
+        });
+      })();
+
+
+    </script>
+  </body>
+</html>

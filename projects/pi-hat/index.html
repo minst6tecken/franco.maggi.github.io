@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UPS Raspberry Pi HAT — Coffee and Chips</title>
+    <style>
+      body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin: 0; padding: 24px; background: #e8e6e3; color: #111; }
+      .container { max-width: 900px; margin: 0 auto; }
+      a { color: #0b5fff; text-decoration: none; }
+      header { display:flex; align-items: center; justify-content: space-between; gap: 12px; }
+      h1 { margin: 0 0 8px 0; font-size: 1.5rem; }
+      .back { font-size: 0.95rem; color: #666; }
+      .meta { color:#555; font-size:0.9rem; margin-top:8px; }
+      @media (max-width: 480px) { .container { padding: 16px; } }
+    </style>
+  </head>
+  <body>
+    <div id="site-header"></div>
+    <div class="container">
+      <header>
+        <div>
+          <h1>UPS Raspberry Pi Hat</h1>
+          <div class="meta">Uninterruptible Power Supply with enhanced monitoring capabilities and safe shutdown for Raspberry Pi.</div>
+        </div>
+        <nav>
+          <a class="back" href="../../index.html">← Back to home</a>
+        </nav>
+      </header>
+
+      <section class="overview">
+        <p>A Raspberry Pi Hat that ensures stable power supply and safe shutdown behavior while providing comprehensive power monitoring capabilities.</p>
+        
+        <p>The goal is to monitor absorbed current and voltage levels in real-time, log current consumption over time, and capture disruptive events like sudden current spikes to determine which applications might be causing issues.</p>
+      </section>
+
+      <section class="project-status">
+        <h2>Project Status</h2>
+        <p>This project is currently in the planning and concept phase. Key features being considered:</p>
+        <ul>
+          <li>UPS functionality with battery backup for surviving short power outages and safe shutdown</li>
+          <li>Real-time voltage and current monitoring. Sample rate: <italic>TBD</italic> <italic>kbps</italic></li>
+          <li>Data logging for power consumption analysis</li>
+          <li>Event capture for sudden spikes or drops</li>
+          <li>I2C/SPI interface for Raspberry Pi communication</li>
+          <li>Support for various battery chemistries</li>
+          <li>Configurable thresholds and alerts</li>
+          <li>Capacity: <italic>TBD</italic> <italic>mAh</italic></li>
+        </ul>
+      </section>
+
+      <section style="margin-top:20px;">
+        <h3>Planned Features</h3>
+        <ul>
+          <li><strong>Power Monitoring:</strong> High-precision/bandwidth current and voltage sensing to track power consumption patterns</li>
+          <li><strong>Safe Shutdown:</strong> Automatic detection of power loss and controlled shutdown sequence when back-up battery level is critically low</li>
+          <li><strong>Battery Management:</strong> Charging circuit with protection for LiPo/Li-ion batteries</li>
+          <li><strong>Surge Protection:</strong> Circuitry to protect against voltage spikes and surges</li>
+          <li><strong>Overcurrent Protection:</strong> Mechanisms to prevent excessive current draw</li>
+          <li><strong>Thermal Protection:</strong> External temperature sensor to add thermal monitoring capabilities and background for the SW to take corrective actions</li>
+          <li><strong>Event Logging:</strong> Record power events, spikes, and anomalies for debugging</li>
+          <li><strong>API Access:</strong> Python library for easy integration with Raspberry Pi applications</li>
+        </ul>
+        <p>A stand-alone USB power bank module with similar subset of capabilities is also being considered.</p>
+      </section>
+
+      <section style="margin-top:28px;">
+        <h3>Block Diagram</h3>
+        <p class="meta">HW architecture of the USB UPS Hat.</p>
+        <figure style="margin:16px 0;">
+          <img src="design/USB_UPS.png" alt="USB UPS Raspberry Pi Hat block diagram" style="width:100%; height:auto; background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:8px; box-shadow:0 6px 20px rgba(11,95,255,0.08);"/>
+          <figcaption class="meta" style="margin-top:8px;">USB UPS /Rpi-HAT — Preliminary block diagram.</figcaption>
+        </figure>
+      </section>
+
+      <section style="margin-top:20px;">
+        <h3>Development Updates</h3>
+        <p>Updates and design files will be posted here as the project progresses. Stay tuned!</p>
+        <p>If you have suggestions or would like to contribute ideas, please <a href="../../contact-form.html">reach out</a>.</p>
+      </section>
+    </div>
+    <div id="site-footer"></div>
+    <script>
+      // Shared header/footer loader with smarter relative link resolution
+      (function() {
+        const underProjects = window.location.pathname.includes('/projects/');
+        const underAbout = window.location.pathname.includes('/about/');
+        const rootPrefix = underProjects ? '../../' : (underAbout ? '../' : '');
+        function resolveHref(raw){
+          if(!raw) return raw; if(/^(https?:|mailto:|#)/i.test(raw)) return raw;
+          if(underProjects && raw.startsWith('projects/')) return '../' + raw.slice('projects/'.length);
+          if((underProjects || underAbout) && !raw.startsWith('../')) return rootPrefix + raw;
+          return raw;
+        }
+        function resolveSrc(raw){ if(!raw) return raw; if(/^(https?:|data:)/i.test(raw)) return raw; if((underProjects || underAbout) && !raw.startsWith('../')) return rootPrefix + raw; return raw; }
+        function prefixAttrs(root){
+          root.querySelectorAll('[data-href]').forEach(a=>a.setAttribute('href', resolveHref(a.getAttribute('data-href'))));
+          root.querySelectorAll('[data-src]').forEach(el=>el.setAttribute('src', resolveSrc(el.getAttribute('data-src'))));
+        }
+        async function loadFragment(id, path){
+          const el = document.getElementById(id); if(!el) return;
+          try{ const res = await fetch(rootPrefix + path, {cache:'no-store'}); if(!res.ok) throw new Error(res.status+' '+res.statusText); const html = await res.text(); el.innerHTML = html; prefixAttrs(el);
+            if (id === 'site-header') { const wm = el.querySelector('.watermark'); if (wm) { document.querySelectorAll('.watermark').forEach((n,i)=>{ if(i>0) n.remove(); }); document.body.prepend(wm); } }
+            if (id === 'site-footer' && underProjects) {
+              const icon = el.querySelector('.bottom-icon');
+              if (icon) icon.remove();
+            }
+          }catch(err){ console.error('Failed to load fragment', path, err); }
+        }
+        document.body.style.paddingTop = 'calc(var(--nav-height, 64px) + 24px)';
+        loadFragment('site-header', 'partials/header.html');
+        loadFragment('site-footer', 'partials/footer.html');
+      })();
+
+      // Dropdown behavior (click toggle + keyboard accessibility)
+      (function() {
+        // Wait for header to load before attaching dropdown
+        setTimeout(function() {
+          const dropdownItem = document.querySelector('.dropdown');
+          const toggle = document.querySelector('.dropdown-toggle');
+          const navLink = document.querySelector('.dropdown .nav-link');
+          const menu = document.querySelector('.dropdown-menu');
+          if (!toggle || !menu || !navLink) return;
+
+          function openMenu() {
+            menu.style.display = 'block';
+            toggle.setAttribute('aria-expanded', 'true');
+            if (navLink) navLink.setAttribute('aria-expanded', 'true');
+          }
+          function closeMenu() {
+            menu.style.display = 'none';
+            toggle.setAttribute('aria-expanded', 'false');
+            if (navLink) navLink.setAttribute('aria-expanded', 'false');
+          }
+
+          // Toggle on click - both the arrow AND the "Projects" text
+          const clickHandler = function(e) {
+            e.stopPropagation();
+            const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+            if (isOpen) closeMenu(); else openMenu();
+          };
+          
+          toggle.addEventListener('click', clickHandler);
+          navLink.addEventListener('click', clickHandler);
+
+          // Close on outside click
+          document.addEventListener('click', function() { closeMenu(); });
+
+          // Close on Escape
+          document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
+
+          // Keyboard: open menu with ArrowDown and focus first item
+          const keydownHandler = function(e) {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              openMenu();
+              const first = menu.querySelector('a');
+              if (first) first.focus();
+            }
+          };
+          
+          toggle.addEventListener('keydown', keydownHandler);
+          navLink.addEventListener('keydown', keydownHandler);
+
+          const links = Array.from(menu.querySelectorAll('a'));
+          links.forEach((a, i) => {
+            a.addEventListener('keydown', function(e) {
+              if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                const next = links[i+1] || links[0];
+                next.focus();
+              }
+              if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                const prev = links[i-1] || toggle;
+                prev.focus();
+              }
+            });
+          });
+        }, 100);
+      })();
+    </script>
+  </body>
+</html>

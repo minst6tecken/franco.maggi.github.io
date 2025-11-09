@@ -1,0 +1,23 @@
+------------------------------------------------------------------------------------------
+Gerber File Extension Report For: 03-EL-FAB-002-A01.GBR   28.12.2024  12:46:48
+------------------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------------------
+Layer Extension     Layer Description                      
+------------------------------------------------------------------------------------------
+.GTO                Top Overlay                             
+.GTP                Top Paste                               
+.GTS                Top Solder                              
+.GTL                Top Layer                               
+.G1                 Layer 2                                 
+.G2                 Layer 3                                 
+.GBL                Bottom Layer                            
+.GBS                Bottom Solder                           
+.GBP                Bottom Paste                            
+.GBO                Bottom Overlay                          
+.GM1                Board Outlines                          
+.GM2                Route Tool Path                         
+.GM50               Top Extra Silk                          
+.GM51               Bottom Extra Silk                       
+------------------------------------------------------------------------------------------

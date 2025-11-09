@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ideas — Franco</title>
+    <style>
+      body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin: 0; padding: 24px; background: #e8e6e3; color: #111; }
+      .container { max-width: 900px; margin: 0 auto; }
+      a { color: #0b5fff; text-decoration: none; }
+      header { display:flex; align-items: center; justify-content: space-between; gap: 12px; }
+      h1 { margin: 0 0 8px 0; font-size: 1.5rem; }
+      .back { font-size: 0.95rem; color: #666; }
+      .idea-list { margin-top: 16px; }
+      .idea { background: rgba(202, 198, 198, 0.72); border: 1px solid rgba(29,20,13,0.06); padding: 12px; border-radius: 8px; margin-bottom: 12px; }
+      .meta { color:#555; font-size:0.9rem; margin-top:8px; }
+      /* Bottom image styling */
+      .bottom-image-section { margin-top: 40px; text-align: center; }
+      .bottom-image-section img { 
+        display: block; 
+        width: 100%; 
+        max-width: 600px; 
+        height: auto; 
+        margin: 0 auto;
+        border-radius: 8px;
+        -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 80%);
+                mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 80%);
+      }
+      /* Comments section styling */
+      .comments-section { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(0,0,0,0.1); }
+      .comments-section h2 { margin: 0 0 16px; font-size: 1.3rem; }
+      @media (max-width: 480px) { .container { padding: 16px; } }
+    </style>
+  </head>
+  <body>
+    <div id="site-header"></div>
+    <div class="container">
+      <header>
+        <div>
+          <h1>Ideas</h1>
+          <div class="meta">A collection of short ideas and project seeds.</div>
+        </div>
+        <nav>
+          <a class="back" href="../../index.html">← Back to home</a>
+        </nav>
+      </header>
+
+      <section class="idea-list">
+        <article class="idea">
+          <h3>UPS Raspberry Pi Hat</h3>
+          <p>I was looking for a Pi-Hat that ensure stable power supply and safe shutdown behavior. At the same time I wanted to be able 
+            to monitor absorbed current and voltage levels. 
+            I would like to log currents in the system over time and eventually capture disruptive events like sudden current spikes so 
+            I could determine which applications eventually cause these spikes.</p>
+        </article>
+
+        <article class="idea">
+          <h3>Battery-less kinetic remote</h3>
+          <p>Of course more remotes! Energy harvesting remote using mechanical actuation to generate pulses for a low-power radio, 
+            either a slip proprietary protocol like the other remote I made, or even Zigbee Green Power, so it could integrate
+            with existing smart home ecosystems.</p>
+          <p>
+            Advantages include no battery replacement and eco-friendliness. From a production point of view, 
+            it is easy to ruggedize and achieve a high IP rating.
+          </p>
+        </article>
+
+        <article class="idea">
+          <h3>Zigbee adapter for Panasonic Air Conditioner.</h3>
+          <p>
+          A Zigbee-to-serial adapter that interfaces with Panasonic air conditioning units (e.g. CS-HZ35XKE) to enable smart home integration. 
+            The adapter would translate Zigbee commands into the proprietary serial protocol used by Panasonic AC units.</p>
+          <p>
+          Panasonic air conditioning units typically use a proprietary protocol to 
+          communicate with their cloud, eliminating any possibility to integrate with local automation networks. 
+          I have been trying integrating the cloud APIs, but it has not worked for more than two 
+          weeks in a row without issues, as they make too frequent updates that break compatibility.</p>
+          <p>
+          This would allow control of temperature, fan speed, mode, and monitoring of current status through 
+            standard Zigbee ecosystems like Home Assistant, Zigbee2MQTT, or other smart home platforms.
+          </p>
+          <p>I dream of being able to control the conditioner's temperature from a remote Zigbee temperature sensor</p>
+        </article>
+
+        <article class="idea">
+          <h3>Your ideas</h3>
+            <p>Ideas you would like to discuss or features you would like to add to the above projects? </p>
+            <p>I am open for proposals for new projects or improvements to existing ones. Recreational or Commercial, 
+                all ideas are welcome!</p>
+                
+        </article>
+      </section>
+
+      <section class="comments-section">
+        <h2>Comments & Discussion</h2>
+        <p class="meta" style="margin-bottom: 16px;">
+          Share your thoughts, suggest improvements, or discuss these ideas below. 
+          Comments are powered by GitHub Discussions and require a GitHub account.
+        </p>
+        <script src="https://giscus.app/client.js"
+                data-repo="YOUR_GITHUB_USERNAME/YOUR_REPO_NAME"
+                data-repo-id="YOUR_REPO_ID"
+                data-category="Ideas"
+                data-category-id="YOUR_CATEGORY_ID"
+                data-mapping="pathname"
+                data-strict="0"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="top"
+                data-theme="light"
+                data-lang="en"
+                data-loading="lazy"
+                crossorigin="anonymous"
+                async>
+        </script>
+      </section>
+
+      <section class="bottom-image-section">
+        <img src="../../assets/404_icon.jpg" alt="Coffee & Chips" />
+      </section>
+
+    </div>
+    <div id="site-footer"></div>
+    <script>
+      // Shared header/footer loader with smarter relative link resolution
+      (function() {
+        const underProjects = window.location.pathname.includes('/projects/');
+        const underAbout = window.location.pathname.includes('/about/');
+        const rootPrefix = underProjects ? '../../' : (underAbout ? '../' : '');
+        function resolveHref(raw){ if(!raw) return raw; if(/^(https?:|mailto:|#)/i.test(raw)) return raw; if(underProjects && raw.startsWith('projects/')) return '../' + raw.slice('projects/'.length); if((underProjects || underAbout) && !raw.startsWith('../')) return rootPrefix + raw; return raw; }
+        function resolveSrc(raw){ if(!raw) return raw; if(/^(https?:|data:)/i.test(raw)) return raw; if((underProjects || underAbout) && !raw.startsWith('../')) return rootPrefix + raw; return raw; }
+        function prefixAttrs(root){ root.querySelectorAll('[data-href]').forEach(a=>a.setAttribute('href', resolveHref(a.getAttribute('data-href')))); root.querySelectorAll('[data-src]').forEach(el=>el.setAttribute('src', resolveSrc(el.getAttribute('data-src')))); }
+  async function loadFragment(id, path){ const el = document.getElementById(id); if(!el) return; try{ const res = await fetch(rootPrefix + path, {cache:'no-store'}); if(!res.ok) throw new Error(res.status+' '+res.statusText); const html = await res.text(); el.innerHTML = html; prefixAttrs(el); if (id==='site-header'){ const wm = el.querySelector('.watermark'); if (wm) { document.querySelectorAll('.watermark').forEach((n,i)=>{ if(i>0) n.remove(); }); document.body.prepend(wm); } } if (id === 'site-footer' && underProjects) { const icon = el.querySelector('.bottom-icon'); if (icon) icon.remove(); } }catch(err){ console.error('Failed to load fragment', path, err); } }
+        document.body.style.paddingTop = 'calc(var(--nav-height, 64px) + 24px)';
+        loadFragment('site-header', 'partials/header.html');
+        loadFragment('site-footer', 'partials/footer.html');
+      })();
+
+      // Dropdown behavior (click toggle + keyboard accessibility)
+      (function() {
+        // Wait for header to load before attaching dropdown
+        setTimeout(function() {
+          const dropdownItem = document.querySelector('.dropdown');
+          const toggle = document.querySelector('.dropdown-toggle');
+          const navLink = document.querySelector('.dropdown .nav-link');
+          const menu = document.querySelector('.dropdown-menu');
+          if (!toggle || !menu || !navLink) return;
+
+          function openMenu() {
+            menu.style.display = 'block';
+            toggle.setAttribute('aria-expanded', 'true');
+            if (navLink) navLink.setAttribute('aria-expanded', 'true');
+          }
+          function closeMenu() {
+            menu.style.display = 'none';
+            toggle.setAttribute('aria-expanded', 'false');
+            if (navLink) navLink.setAttribute('aria-expanded', 'false');
+          }
+
+          // Toggle on click - both the arrow AND the "Projects" text
+          const clickHandler = function(e) {
+            e.stopPropagation();
+            const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+            if (isOpen) closeMenu(); else openMenu();
+          };
+          
+          toggle.addEventListener('click', clickHandler);
+          navLink.addEventListener('click', clickHandler);
+
+          // Close on outside click
+          document.addEventListener('click', function() { closeMenu(); });
+
+          // Close on Escape
+          document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
+
+          // Keyboard: open menu with ArrowDown and focus first item
+          const keydownHandler = function(e) {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              openMenu();
+              const first = menu.querySelector('a');
+              if (first) first.focus();
+            }
+          };
+          
+          toggle.addEventListener('keydown', keydownHandler);
+          navLink.addEventListener('keydown', keydownHandler);
+
+          const links = Array.from(menu.querySelectorAll('a'));
+          links.forEach((a, i) => {
+            a.addEventListener('keydown', function(e) {
+              if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                const next = links[i+1] || links[0];
+                next.focus();
+              }
+              if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                const prev = links[i-1] || toggle;
+                prev.focus();
+              }
+            });
+          });
+        }, 100);
+      })();
+    </script>
+  </body>
+</html>

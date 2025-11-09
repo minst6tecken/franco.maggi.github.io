@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 - Page Not Found | Coffee & Chips</title>
+    <style>
+      :root {
+        --nav-height: 64px;
+        --accent: #0b5fff;
+        --bg: #e8e6e3;
+        --muted: #666;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        color: #111;
+        background-color: var(--bg);
+        line-height: 1.5;
+      }
+
+      main {
+        padding-top: calc(var(--nav-height) + 24px);
+        position: relative;
+        z-index: 1;
+      }
+
+      .error-container {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 48px 16px;
+        text-align: center;
+      }
+
+      .error-message {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #f4c430;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+        margin: 0 0 32px 0;
+        letter-spacing: 0.01em;
+      }
+
+      .error-icon {
+        max-width: 420px;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        margin: 0 auto 32px;
+        display: block;
+      }
+
+      .error-details {
+        color: var(--muted);
+        font-size: 1.05rem;
+        margin-bottom: 32px;
+      }
+
+      .back-link {
+        display: inline-block;
+        padding: 12px 24px;
+        background: rgba(202, 198, 198, 0.85);
+        color: #0b3158;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 150ms ease;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      }
+
+      .back-link:hover {
+        background: rgba(11, 95, 255, 0.12);
+        color: var(--accent);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(11,95,255,0.15);
+      }
+
+      @media (max-width: 600px) {
+        .error-message {
+          font-size: 1.25rem;
+        }
+        .error-icon {
+          max-width: 320px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="site-header"></div>
+    <main>
+      <div class="error-container">
+        <h1 class="error-message">Oops! I didn't find this one :-(</h1>
+        <img class="error-icon" src="assets/404_icon.jpg" alt="404 illustration" loading="eager" />
+        <p class="error-details">
+          The page you're looking for doesn't exist or has been moved.
+        </p>
+        <a href="index.html" class="back-link">← Back to Home</a>
+      </div>
+    </main>
+    <div id="site-footer"></div>
+    <script>
+      // Shared header/footer loader
+      (function() {
+        const underProjects = window.location.pathname.includes('/projects/');
+        const underAbout = window.location.pathname.includes('/about/');
+        const rootPrefix = (underProjects || underAbout) ? '../' : '';
+
+        function resolveHref(raw) {
+          if (!raw) return raw;
+          if (/^(https?:|mailto:|#)/i.test(raw)) return raw;
+          if (underProjects && raw.startsWith('projects/')) {
+            return '../' + raw.slice('projects/'.length);
+          }
+          if ((underProjects || underAbout) && !raw.startsWith('../')) {
+            return rootPrefix + raw;
+          }
+          return raw;
+        }
+
+        function resolveSrc(raw) {
+          if (!raw) return raw;
+          if (/^(https?:|data:)/i.test(raw)) return raw;
+          if ((underProjects || underAbout) && raw && !raw.startsWith('../')) {
+            return rootPrefix + raw;
+          }
+          return raw;
+        }
+
+        function prefixAttrs(root) {
+          root.querySelectorAll('[data-href]').forEach(a => {
+            const v = a.getAttribute('data-href');
+            a.setAttribute('href', resolveHref(v));
+          });
+          root.querySelectorAll('[data-src]').forEach(el => {
+            const v = el.getAttribute('data-src');
+            el.setAttribute('src', resolveSrc(v));
+          });
+        }
+
+        async function loadFragment(id, path) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          try {
+            const res = await fetch(rootPrefix + path, { cache: 'no-store' });
+            if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
+            const html = await res.text();
+            el.innerHTML = html;
+            prefixAttrs(el);
+            if (id === 'site-header') {
+              const wm = el.querySelector('.watermark');
+              if (wm) {
+                document.querySelectorAll('.watermark').forEach((n,i)=>{ if(i>0) n.remove(); });
+                document.body.prepend(wm);
+              }
+            }
+            if (id === 'site-footer' && !(underProjects || underAbout)) {
+              const icon = el.querySelector('.bottom-icon');
+              if (icon) icon.remove();
+            }
+            const toggle = el.querySelector('.dropdown-toggle');
+            const label = el.querySelector('.dropdown .nav-link');
+            const menu = el.querySelector('.dropdown-menu');
+            if (menu && (toggle || label)) {
+              function openMenu(){
+                menu.style.display='block';
+                if (toggle) toggle.setAttribute('aria-expanded','true');
+                if (label) label.setAttribute('aria-expanded','true');
+              }
+              function closeMenu(){
+                menu.style.display='none';
+                if (toggle) toggle.setAttribute('aria-expanded','false');
+                if (label) label.setAttribute('aria-expanded','false');
+              }
+              const bind = (btn)=>{
+                if (!btn) return;
+                btn.addEventListener('click', function(e){ e.stopPropagation(); const isOpen = (toggle||label).getAttribute('aria-expanded')==='true'; isOpen ? closeMenu() : openMenu(); });
+                btn.addEventListener('keydown', function(e){ if (e.key==='ArrowDown' || e.key==='Enter' || e.key===' '){ e.preventDefault(); openMenu(); const first = menu.querySelector('a'); if (first) first.focus(); }});
+              };
+              bind(toggle); bind(label);
+              document.addEventListener('click', closeMenu);
+              document.addEventListener('keydown', function(e){ if (e.key==='Escape') closeMenu(); });
+              const links = Array.from(menu.querySelectorAll('a'));
+              links.forEach((a,i)=>{
+                a.addEventListener('keydown', function(e){
+                  if (e.key==='ArrowDown'){ e.preventDefault(); (links[i+1]||links[0]).focus(); }
+                  if (e.key==='ArrowUp'){ e.preventDefault(); (links[i-1]||toggle||label).focus(); }
+                });
+              });
+            }
+          } catch(err) {
+            console.error('Failed to load fragment', path, err);
+          }
+        }
+        document.body.style.paddingTop = 'calc(var(--nav-height, 64px) + 24px)';
+        loadFragment('site-header', 'partials/header.html');
+        loadFragment('site-footer', 'partials/footer.html');
+      })();
+    </script>
+  </body>
+</html>

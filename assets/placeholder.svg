@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#dfe9ff" />
+      <stop offset="1" stop-color="#ffffff" />
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#g)" />
+  <g fill="#9aa8d6" font-family="Arial, Helvetica, sans-serif" font-size="36" text-anchor="middle">
+    <text x="50%" y="46%">Placeholder background image</text>
+    <text x="50%" y="54%" font-size="18">Replace this file in assets/placeholder.svg or use the Background button</text>
+  </g>
+</svg>

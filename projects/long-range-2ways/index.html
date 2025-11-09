@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Long range 2-ways remote — Coffee and Chips</title>
+    <style>
+      body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin: 0; padding: 24px; background: #e8e6e3; color: #111; }
+      .container { max-width: 900px; margin: 0 auto; }
+      a { color: #0b5fff; text-decoration: none; }
+      header { display:flex; align-items: center; justify-content: space-between; gap: 12px; }
+      h1 { margin: 0 0 8px 0; font-size: 1.5rem; }
+      .back { font-size: 0.95rem; color: #666; }
+      .designs { display: flex; flex-direction: column; gap: 24px; margin-top: 16px; }
+      .designs-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+      .design-card { background: transparent; border: none; padding: 0; border-radius: 8px; overflow: hidden; min-width: 0; display: flex; flex-direction: column; }
+      .design-card h3, .design-card h4 { flex-shrink: 0; }
+      .design-card > a, .design-card > div:has(img) { flex: 1; display: flex; align-items: center; justify-content: center; }
+      .design-card img { max-height: 100%; object-fit: contain; }
+      /* Align headings across paired cards (Top/Bottom | Altium/Solidworks) */
+      .designs-row .design-card > h3 {
+        margin: 0 0 12px;
+        text-align: center;
+        min-height: 1.6em; /* normalize title height so inner labels line up */
+        display: flex; align-items: center; justify-content: center;
+      }
+      .designs-row .design-card h4 {
+        margin: 0 0 8px;
+        text-align: center;
+        min-height: 1.2em; /* ensure labels sit on same baseline across both cards */
+        display: flex; align-items: flex-end; justify-content: center;
+      }
+      /* Improve diagram visibility: make white background blend and dark lines pop */
+      .diagram {
+        display: block;
+        width: 320px;
+        max-width: 100%;
+        height: auto;
+        mix-blend-mode: multiply; /* fade white into page bg */
+        /* Subtle global "stroke" via double drop-shadow then contrast bump */
+        filter: drop-shadow(0 0 0.25px rgba(0,0,0,0.55))
+                drop-shadow(0 0 0.25px rgba(0,0,0,0.45))
+                contrast(1.25) brightness(1.03);
+      }
+      @media (max-width: 900px) {
+        .designs-row { grid-template-columns: repeat(2, 1fr); }
+      }
+      .design-card img { display:block; width:100%; height:auto; max-width:100%; border-radius: 4px; object-fit: contain; }
+      /* Remove edge fade from top diagrams */
+      .designs .design-card img {
+        -webkit-mask-image: none;
+                mask-image: none;
+      }
+      /* Fade all photos from all edges with radial gradient mask - more aggressive fade */
+      .designs-row .design-card img {
+        -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 90%);
+                mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 90%);
+      }
+      .meta { color:#555; font-size:0.9rem; margin-top:8px; }
+      .responsive-embed { position: relative; width: 100%; padding-top: 56.25%; margin-top: 12px; }
+      .responsive-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 1px solid #eee; border-radius: 8px; }
+      @media (max-width: 480px) {
+        .container { padding: 16px; }
+        .responsive-embed { padding-top: 75%; }
+      }
+      /* Vertical tiles for browsing folders */
+      .browse-tiles { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
+      .browse-tiles a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 8px; background: rgba(255,255,255,0.35); color: inherit; border: 1px solid rgba(0,0,0,0.06); text-decoration: none; }
+      .browse-tiles a:hover { background: rgba(255,255,255,0.5); border-color: rgba(0,0,0,0.12); }
+      .browse-tiles .label { display: flex; align-items: center; gap: 10px; }
+      .browse-tiles .label .icon { width: 18px; height: 18px; opacity: 0.85; }
+    </style>
+  </head>
+  <body>
+    <div id="site-header"></div>
+    <div class="container">
+      <header>
+        <div>
+          <h1>Long range 2-ways remote</h1>
+          <div class="meta">Prototype for a long-range sub-GHz remote implementing two-way handshake with host.</div>
+        </div>
+        <nav>
+          <a class="back" href="../../index.html">← Back to home</a>
+        </nav>
+      </header>
+
+      <section class="overview">
+        <p>The idea came as I got a very bad remote for my garage, that used to irritate me as I almost had to touch the garage door with the
+        front of the car to get the signal to the receiver. So I though <i>"If these guys can take 60 Euros for a such a useless thing, like a
+        remote I have to get off my car to open the door, I can perhaps do better!"</i></p>
+        <p>This project explores a long-range remote control with two-way communication for acknowledgements and reliability. The hand-shake
+            mechanism can be useful in scenarios where the door or gate is not visible to the user, so one can avoid sending toggle commands blindly.
+            If not handled by the controller on the receiver side, double toggles might have the effect of unintended state changes, i.e. opening and closing
+        , with the neat result of reaching the door and finding it closed. Irritating!</p>
+
+        <p>I wanted to create a more reliable solution that could work from a distance and provide feedback on the command status.</p>
+        <p>This remote requires a specific receiver to work, the one presented in the <a href="../garage-remote/index.html"> Smart Gate Controller</a> project.
+            A system sketch is shown in the <a href="../garage-remote/design/Garage Remote - System.png" target="_blank" rel="noopener">block diagram</a> below.</p>
+        </p>
+      </section>
+
+      <section class="project-status">
+        <h2>Project Status</h2>
+        <p>The project is at its second iteration. Initial tests have shown promising results in terms of range, reliability and battery lifetime. I wrote some
+            code with basic functionality to send commands, receive acknowledgements and provide visual feedback to the user 
+            by means of LED indicators. 
+        </p>
+        <p>   
+            The remote has been tested up to 1km line of sight distance with positive results. The real world
+            performance will depend on the environment, obstacles, antenna orientation and so on, but overall I am satisfied with the results so far.
+        </p>
+        <p>
+            Battery life time is expected to be in the order of years with typical usage patterns. The Normally OFF configuration 
+            has been used for testing so far, which simplifies power management and minimizes quiescent currents through the load switch to leakage currents
+            in the order of <i>nA</i>.
+        </p>
+      </section>
+
+      <section class="designs-row">
+        <article class="design-card" style="grid-column: span 2;">
+          <h3 style="text-align: center; margin: 0 0 12px;">Board Assembly</h3>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1;">
+            <div style="display: flex; flex-direction: column;">
+              <h4 style="font-size: 0.95rem; margin: 0 0 8px; text-align: center; flex-shrink: 0;">Top</h4>
+              <a href="design/photo_top.jpg" target="_blank" rel="noopener" style="flex: 1; display: flex; align-items: center; justify-content: center;">
+                <img src="design/photo_top.jpg" alt="Board Assembly Top side" style="width:100%;height:auto;max-height:100%;object-fit:contain;" />
+              </a>
+            </div>
+            <div style="display: flex; flex-direction: column;">
+              <h4 style="font-size: 0.95rem; margin: 0 0 8px; text-align: center; flex-shrink: 0;">Bottom</h4>
+              <a href="design/photo_bottom.jpg" target="_blank" rel="noopener" style="flex: 1; display: flex; align-items: center; justify-content: center;">
+                <img src="design/photo_bottom.jpg" alt="Board Assembly Bottom side" style="width:100%;height:auto;max-height:100%;object-fit:contain;" />
+              </a>
+            </div>
+          </div>
+          <div style="margin-top: 12px; text-align: center; flex-shrink: 0;">
+            <a href="#manufacturing-files" class="back">↓ Download manufacturing files</a>
+          </div>
+        </article>
+        <article class="design-card" style="grid-column: span 2;">
+          <h3 style="text-align: center; margin: 0 0 12px;">Source files</h3>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1;">
+            <div style="display: flex; flex-direction: column;">
+              <h4 style="font-size: 0.95rem; margin: 0 0 8px; text-align: center; flex-shrink: 0;">Altium</h4>
+              <a href="design/remote_3D_altium.png" target="_blank" rel="noopener" style="flex: 1; display: flex; align-items: center; justify-content: center;">
+                <img src="design/remote_3D_altium.png" alt="3D model render from Altium" style="width:100%;height:auto;max-height:100%;object-fit:contain;" />
+              </a>
+            </div>
+            <div style="display: flex; flex-direction: column;">
+              <h4 style="font-size: 0.95rem; margin: 0 0 8px; text-align: center; flex-shrink: 0;">Solidworks</h4>
+              <a href="design/Assembly view.png" target="_blank" rel="noopener" style="flex: 1; display: flex; align-items: center; justify-content: center;">
+                <img src="design/Assembly view.png" alt="Mechanical Assembly" style="width:100%;height:auto;max-height:100%;object-fit:contain;" />
+              </a>
+            </div>
+          </div>
+          <div style="margin-top: 12px; text-align: center; flex-shrink: 0;">Available upon request.</div>
+        </article>
+      </section>
+
+      <section class="designs">
+        <article class="design-card">
+          <h3>Simplified Block Diagram of the 2-ways remote: </h3>
+          <a href="design/remote_block_diagram.png" target="_blank" rel="noopener">
+            <img src="design/remote_block_diagram.png" alt="Remote block diagram" class="diagram" />
+          </a>
+          <div class="meta">High-level block diagram</div>
+        </article>
+
+        <article class="design-card">
+          <h3>SubG Receiver is integrated into <a href="../garage-remote/index.html">Smart Gate Controller</a>: </h3>
+          <a href="../garage-remote/design/Garage Remote - System.png" target="_blank" rel="noopener">
+            <img src="../garage-remote/design/Garage Remote - System.png" alt="Garage Remote System diagram" />
+          </a>
+          <div class="meta">System integration diagram</div>
+        </article>
+      </section>
+
+      <section style="margin-top:20px;">
+        <h3>System Description</h3>
+        <p>The remote is a straight forward design, where the SubG SoC is supplied by a coin cell. </p>
+        <p>SubGHz radio is used for long-range communication, operating in the 868MHz ISM band (Europe) and 915MHz (US). 
+            The longer wavelength improves propagation and penetration through obstacles, like walls, vegetation and doors, making it a good choice for 
+            reliable links in real-world environments.</p>
+            The Controller chosen is a Silicon Labs series 2 SubG SoC EFR32FG23. At the time the project was started, it was perhaps not the latest
+            model available, but there were plenty of example codes in the SDK and development kits to get started quickly and test range performance advantages
+            and start coding without having to make customized HW first.
+        <p>To maximize output power and extend battery life, a boost converter was used to grant a regulated 3.3V supply to the SoC’s power amplifier (optional). </p>
+        <p></p>Two power options:</p>
+        <ul>
+          <li><strong>Normally OFF:</strong> the user button closes a load switch (optional), kicking off the boost converter and consequently booting the SoC. The MCU then holds the power on, until the execution is terminated. Simple, straight forward, no spurious events can wake the MCU, no quiescence currents to account for. This works nicely for applications with a low frequency, like a remote being used a few times a day to enter/exit a gate. For more frequent operation, this solution, implying charging and discharging.</li>
+          <li><strong>Always ON:</strong> there the user button is connected to an EM4WU capable pin, so it can wake the chip up from the lowest energy mode (aka deepest sleep state). I can’t see any advantages in using the deepest sleep state (EM4), as the radio is turned off then. It would make only make sense if the boost converter is not mounted (possible cheaper product configuration). Wake-up time from EM4 is similar to a fresh boot, so not much to gain there. More interesting would be using intermediate sleep states, where radio is polled, allowing for example FW update OTA. However, the Dual band Controller could initiate such a process from the other end too, although the update process would grow in complexity.</li>
+        </ul>
+        <p>Debug port (SWD) can be accessed either with a TagConnect2030, or a Minisimplicity connector. The latter plugs straight into Silabs’ debuggers, but takes some space. The TagConnect interface would require an adapter but it might be the best option to design a slim enclosure. </p>
+        <p>ESD/TVS protections at UI (battery, buttons) and cabled interfaces (debug). </p>
+</p>
+      </section>
+
+      <section style="margin-top:20px;">
+        <h3>Download Manufacturing Files</h3>
+        <p>Manufacturing files and documentation are available for download in this section.</p>
+        <p>If you want to play further with this idea, develop smarter software than I did, or simply want to make your own cool remote with pre-compiled files, you can download the files below,
+        order your PCB, components, 3D print the enclosure and assemble it yourself or alternatively get it manufactured by any fab house with assembly services.
+        </p>
+        <p>I will add the code and pre-compiled binaries too.</p>
+        <p>For access to Altium and Solidworks <strong>source files</strong>, please <a href="../../contact-form.html">reach out to me</a>.</p>
+
+        
+        <h4>Manufacturing Document Lists</h4>
+        <p>The Manufacturing Document List (MDL) summarizes all files needed to manufacture and assemble the two variants of the remote. Document codes and descriptions are provided for each file.</p>
+        <div class="browse-tiles">
+          <a class="browse-tile" href="design/01-PL-MDL-001-A-02.PDF" target="_blank" rel="noopener">
+            <span class="label"><span class="icon">📄</span> 01-PL-MDL-001-A Rev 02 — Manufacturing Document List for variant A - Normally OFF (PDF)</span>
+            <span class="meta">Open PDF</span>
+          </a>
+          <a class="browse-tile" href="design/01-PL-MDL-001-B-02.PDF" target="_blank" rel="noopener">
+            <span class="label"><span class="icon">📄</span> 01-PL-MDL-001-B Rev 02 — Manufacturing Document List for variant B - Normally ON (PDF)</span>
+            <span class="meta">Open PDF</span>
+          </a>
+        </div>
+        <h4>Mechanical Enclosure Files</h4>
+        <div class="browse-tiles">
+          <a class="browse-tile" href="design/02-ME-PR-001-01-A-01 Enclosure Top.STEP" download>
+            <span class="label"><span class="icon">🧩</span> 02-ME-PR-001-01-A-01 Enclosure Top 3D model (STEP)</span>
+            <span class="meta">Download</span>
+          </a>
+          <a class="browse-tile" href="design/02-ME-PR-001-02-A-01 Enclosure Bottom.STEP" download>
+            <span class="label"><span class="icon">🧩</span> 02-ME-PR-001-02-A-01 Enclosure Bottom 3D model (STEP)</span>
+            <span class="meta">Download</span>
+          </a>
+        </div>
+        <h4 id="manufacturing-files">Browse manufacturing folders</h4>
+        <div class="browse-tiles">
+          <a class="browse-tile" href="design/PCA-001-A Rev 02/" target="_blank" rel="noopener">
+            <span class="label"><span class="icon">📁</span> PCA-001-A Rev 02 for variant A - Normally OFF</span>
+            <span class="meta">Schematic, BOM & Assembly Drawings</span>
+          </a>
+          <a class="browse-tile" href="design/PCA-001-B Rev 02/" target="_blank" rel="noopener">
+            <span class="label"><span class="icon">📁</span> PCA-001-B Rev 02 for variant B - Normally ON</span>
+            <span class="meta">Schematic, BOM & Assembly Drawings</span>
+          </a>
+          <a class="browse-tile" href="design/PCB-001 Rev 02/" target="_blank" rel="noopener">
+            <span class="label"><span class="icon">📁</span> PCB-001 Rev 02 - Bare Board</span>
+            <span class="meta">PCB Manufacturing files</span>
+          </a>
+        </div>
+        <h4 id="manufacturing-files">Firmware & Source Code</h4>
+        <p>It is recommended to use a Simplicity Link Debugger <a href="https://www.silabs.com/development-tools/wireless/simplicity-link-debugger?tab=overview" target="_blank" rel="noopener">SI-DBG1015A</a> 
+          to debug and flash the firmware via SWD while developing your own code. Building an adapter with the TC2030 might be an alternative, but 
+          this interface was primarily designed to showcase the final (production-ready) product.</p>
+        <div class="browse-tiles">
+          <a class="browse-tile" href="design/006_rail_915MHz_2ways_remote.hex" download>
+            <span class="label"><span class="icon">📄</span> Pre-compiled Firmware (HEX)</span>
+            <span class="meta">Download</span>
+          </a>
+          <a class="browse-tile" href="design/006_rail_915MHz_2ways_remote.zip" download>
+            <span class="label"><span class="icon">📄</span> Simplicity Studio 5 Project (ZIP)</span>
+            <span class="meta">Download</span>
+          </a>
+        </div>
+      </section>
+    </div>
+    <div id="site-footer"></div>
+    <script>
+      // Shared header/footer loader with smarter relative link resolution
+      (function() {
+        const underProjects = window.location.pathname.includes('/projects/');
+        const underAbout = window.location.pathname.includes('/about/');
+        const rootPrefix = underProjects ? '../../' : (underAbout ? '../' : '');
+        function resolveHref(raw){
+          if(!raw) return raw; if(/^(https?:|mailto:|#)/i.test(raw)) return raw;
+          if(underProjects && raw.startsWith('projects/')) return '../' + raw.slice('projects/'.length);
+          if((underProjects || underAbout) && !raw.startsWith('../')) return rootPrefix + raw;
+          return raw;
+        }
+        function resolveSrc(raw){ if(!raw) return raw; if(/^(https?:|data:)/i.test(raw)) return raw; if((underProjects || underAbout) && !raw.startsWith('../')) return rootPrefix + raw; return raw; }
+        function prefixAttrs(root){
+          root.querySelectorAll('[data-href]').forEach(a=>a.setAttribute('href', resolveHref(a.getAttribute('data-href'))));
+          root.querySelectorAll('[data-src]').forEach(el=>el.setAttribute('src', resolveSrc(el.getAttribute('data-src'))));
+        }
+        async function loadFragment(id, path){
+          const el = document.getElementById(id); if(!el) return;
+          try{ const res = await fetch(rootPrefix + path, {cache:'no-store'}); if(!res.ok) throw new Error(res.status+' '+res.statusText); const html = await res.text(); el.innerHTML = html; prefixAttrs(el);
+            if (id === 'site-header') { const wm = el.querySelector('.watermark'); if (wm) { document.querySelectorAll('.watermark').forEach((n,i)=>{ if(i>0) n.remove(); }); document.body.prepend(wm); } }
+            // Remove bottom icon on project pages
+            if (id === 'site-footer' && underProjects) {
+              const icon = el.querySelector('.bottom-icon');
+              if (icon) icon.remove();
+            }
+          }catch(err){ console.error('Failed to load fragment', path, err); }
+        }
+        document.body.style.paddingTop = 'calc(var(--nav-height, 64px) + 24px)';
+        loadFragment('site-header', 'partials/header.html');
+        loadFragment('site-footer', 'partials/footer.html');
+      })();
+
+      // Dropdown behavior (click toggle + keyboard accessibility)
+      (function() {
+        // Wait for header to load before attaching dropdown
+        setTimeout(function() {
+          const dropdownItem = document.querySelector('.dropdown');
+          const toggle = document.querySelector('.dropdown-toggle');
+          const navLink = document.querySelector('.dropdown .nav-link');
+          const menu = document.querySelector('.dropdown-menu');
+          if (!toggle || !menu || !navLink) return;
+
+          function openMenu() {
+            menu.style.display = 'block';
+            toggle.setAttribute('aria-expanded', 'true');
+            if (navLink) navLink.setAttribute('aria-expanded', 'true');
+          }
+          function closeMenu() {
+            menu.style.display = 'none';
+            toggle.setAttribute('aria-expanded', 'false');
+            if (navLink) navLink.setAttribute('aria-expanded', 'false');
+          }
+
+          // Toggle on click - both the arrow AND the "Projects" text
+          const clickHandler = function(e) {
+            e.stopPropagation();
+            const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+            if (isOpen) closeMenu(); else openMenu();
+          };
+          
+          toggle.addEventListener('click', clickHandler);
+          navLink.addEventListener('click', clickHandler);
+
+          // Close on outside click
+          document.addEventListener('click', function() { closeMenu(); });
+
+          // Close on Escape
+          document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
+
+          // Keyboard: open menu with ArrowDown and focus first item
+          const keydownHandler = function(e) {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              openMenu();
+              const first = menu.querySelector('a');
+              if (first) first.focus();
+            }
+          };
+          
+          toggle.addEventListener('keydown', keydownHandler);
+          navLink.addEventListener('keydown', keydownHandler);
+
+          const links = Array.from(menu.querySelectorAll('a'));
+          links.forEach((a, i) => {
+            a.addEventListener('keydown', function(e) {
+              if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                const next = links[i+1] || links[0];
+                next.focus();
+              }
+              if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                const prev = links[i-1] || toggle;
+                prev.focus();
+              }
+            });
+          });
+        }, 100);
+      })();
+    </script>
+  </body>
+</html>

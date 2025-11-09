@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Coffee cup -->
+  <path d="M12 16h16v16c0 4.4-3.6 8-8 8s-8-3.6-8-8V16z" fill="#0b5fff" opacity="0.9"/>
+  <path d="M28 20h4c2.2 0 4 1.8 4 4v4c0 2.2-1.8 4-4 4h-4" stroke="#0b5fff" stroke-width="2"/>
+  
+  <!-- Steam -->
+  <path d="M16 12c0 0 2-3 4-3s2 3 4 3" stroke="#0b5fff" stroke-width="1.5" opacity="0.6">
+    <animate attributeName="d" dur="3s" repeatCount="indefinite" values="
+      M16 12c0 0 2-3 4-3s2 3 4 3;
+      M16 10c0 0 2-1 4-1s2 1 4 1;
+      M16 12c0 0 2-3 4-3s2 3 4 3"/>
+  </path>
+  
+  <!-- Chip -->
+  <rect x="32" y="28" width="8" height="8" rx="1" fill="#0b5fff" opacity="0.9"/>
+  <path d="M34 32h4M36 30v4" stroke="white" stroke-width="1"/>
+</svg>
